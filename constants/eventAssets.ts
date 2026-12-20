@@ -81,6 +81,15 @@ export const bgMap: Record<string, any> = {
 
 /* 표정. 실제 파일은 무손실 WebP, 스토리·프롬프트의 기존 PNG/JPG 이름과 키는 유지한다. */
 export const emotionMap: Record<string, any> = {
+  hutao_default: require('../assets/images/hutao/hutao_default.webp'),
+  hutao_laugh: require('../assets/images/hutao/hutao_laugh.webp'),
+  hutao_grin: require('../assets/images/hutao/hutao_grin.webp'),
+  hutao_wink: require('../assets/images/hutao/hutao_wink.webp'),
+  hutao_surprised: require('../assets/images/hutao/hutao_surprised.webp'),
+  hutao_pout: require('../assets/images/hutao/hutao_pout.webp'),
+  hutao_embarrassed: require('../assets/images/hutao/hutao_embarrassed.webp'),
+  hutao_smug: require('../assets/images/hutao/hutao_smug.webp'),
+  hutao_sleepy: require('../assets/images/hutao/hutao_sleepy.webp'),
   kei_default: require('../assets/images/kei/kei_default.webp'),
   kei_smile: require('../assets/images/kei/kei_smile.webp'),
   kei_laugh: require('../assets/images/kei/kei_laugh.webp'),

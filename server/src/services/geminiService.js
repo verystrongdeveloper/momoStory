@@ -38,7 +38,7 @@ function clientFor(apiKey) {
 async function openChat(character, sessionKey, systemInstruction, apiKey, language, room) {
   const { id, genAI } = clientFor(apiKey);
   const cacheKey = [id, character, room, sessionKey].join(':');
-  const instruction = withGenerationLanguage(systemInstruction || prompts[character] || `${character}처럼 말해.`, language, sessionKey === 'event' ? 'event' : sessionKey === 'select' ? 'select' : 'chat');
+  const instruction = withGenerationLanguage(systemInstruction || prompts[character] || `${character}처럼 말해.`, language, sessionKey === 'event' ? 'event' : sessionKey === 'select' ? 'select' : 'chat', character);
   const existing = sessions.get(cacheKey);
   if (existing && !existing.failed && existing.instruction === instruction) return existing;
   // Recreate from confirmed history: failed SDK sends can poison getHistory().

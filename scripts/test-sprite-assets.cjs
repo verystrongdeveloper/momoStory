@@ -20,7 +20,7 @@ function load(file) {
   const files = new Set(manifest.map(entry => entry.file));
   assert.deepEqual(new Set(Object.values(emotionMap).map(file => file.replace('../', ''))), files);
   assert.ok(Object.values(emotionMap).every(file => file.endsWith('.webp')), 'all bundled character sprites must be WebP');
-  for (const [folder, count] of [['koyuki', 14], ['yuuka', 10], ['kikyou', 17]]) {
+  for (const [folder, count] of [['koyuki', 14], ['yuuka', 10], ['kikyou', 17], ['hutao', 9]]) {
     const entries = manifest.filter(entry => entry.file.startsWith('assets/images/' + folder + '/'));
     assert.equal(entries.length, count);
   }

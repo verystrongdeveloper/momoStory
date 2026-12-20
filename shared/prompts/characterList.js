@@ -1,3 +1,4 @@
+const { sameWorld } = require('./world');
 const { personas, npcs, resources } = require('./index');
 const { canonicalCharacterName, localizeStoryScript } = require('./speakerNames');
 
@@ -21,7 +22,7 @@ function parseStorySelection(mainCharacter, text) {
   for (const item of Array.isArray(value.characters) ? value.characters : []) {
     if (!item || typeof item.name !== 'string') continue;
     const name = canonicalCharacterName(item.name);
-    if (seen.has(name) || !hasStoryAssets(name)) continue;
+    if (seen.has(name) || !sameWorld(mainCharacter, name) || !hasStoryAssets(name)) continue;
     seen.add(name); characters.push({ name });
     if (characters.length === 2) break;
   }

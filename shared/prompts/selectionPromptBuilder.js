@@ -1,3 +1,4 @@
+const { isGenshin, sameWorld } = require('./world');
 const { getAvailableCharacters } = require('./characterList');
 const { senseiModeGuide } = require('../senseiMode');
 
@@ -5,21 +6,25 @@ const { senseiModeGuide } = require('../senseiMode');
  * @typedef {{user:string, ai:string}} DialogPair
  * @param  {DialogPair[]} dialogHistory
  * @param {'mild'|'spicy'} [senseiMode]
+ * @param {string} [mainChar]
  * @returns {string}
  */
-function buildSelectionPrompt(dialogHistory, senseiMode = 'mild') {
-  const charList = getAvailableCharacters();
+function buildSelectionPrompt(dialogHistory, senseiMode = 'mild', mainChar = '') {
+  const charList = getAvailableCharacters().filter(name => !mainChar || sameWorld(mainChar, name));
+  const genshin = isGenshin(mainChar);
+  const player = genshin ? '여행자' : '선생';
 
   const historyTXT = dialogHistory
-    .map((d, i) => `(${i + 1}) 선생: "${d.user}"\n    캐릭터: "${d.ai}"`)
+    .map((d, i) => `(${i + 1}) ${player}: "${d.user}"\n    캐릭터: "${d.ai}"`)
     .join('\n');
 
   return `역할극 금지. JSON 외 텍스트 금지.
 
-${senseiModeGuide(senseiMode)}
+${senseiModeGuide(senseiMode, player)}
+${genshin ? '원신의 티바트에서 호두와 여행자가 함께하는 이야기다. 추가 등장 인물은 없다.' : ''}
 
 [등장 인물 선정]
-아래는 선생과 메인 캐릭터의 최근 ${dialogHistory.length}쌍 대화입니다.
+아래는 플레이어(${player})와 메인 캐릭터의 최근 ${dialogHistory.length}쌍 대화입니다.
 ${historyTXT}
 
 이벤트에 등장할 추가 인물은 최대 2명. 대화에 명확한 근거가 있는 인물만 고른다.
@@ -35,7 +40,7 @@ direction은 마지막 캐릭터 답변 이후에 벌어질 새 사건의 시놉
 표정 에셋이 있는 이 목록만 고른다. 목록에 없는 이름은 넣지 않는다.
 
 출력 예시:
-{"characters":[{"name":"히나"}],"reason":"대화에서 언급됨","direction":"시놉시스 3~4문장"}
+{"characters":${genshin ? '[]' : '[{"name":"히나"}]'},"reason":"대화에서 언급됨","direction":"시놉시스 3~4문장"}
 `;
 }
 

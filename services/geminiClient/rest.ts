@@ -120,7 +120,7 @@ export async function sendGeminiMessage(
   signal?: AbortSignal,
 ): Promise<string> {
   checkCanceled(signal);
-  const instruction = withGenerationLanguage(systemText(character, systemInstruction), language, sessionKey === 'event' ? 'event' : sessionKey === 'select' ? 'select' : 'chat');
+  const instruction = withGenerationLanguage(systemText(character, systemInstruction), language, sessionKey === 'event' ? 'event' : sessionKey === 'select' ? 'select' : 'chat', character);
   const session = sessionFor(character, sessionKey, apiKey, room);
   const text = await generate(apiKey, instruction, session.history, message, signal);
   checkCanceled(signal);

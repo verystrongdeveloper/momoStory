@@ -42,7 +42,7 @@ for (const [time, offset] of [[0, 0], [0.04, 7.5], [0.08, 15], [0.12, 0], [0.16,
 for (const [time, offset] of [[0, 0], [0.04, 7.5], [0.08, 15], [0.12, 7.5], [0.16, 0], [1, 0]]) near(spriteMotionAt('slideX', time).x, offset);
 for (const [time, opacity] of [[0, 0], [0.15, 0.5], [0.3, 1], [1.9, 1], [2, 1], [2.25, 0.5], [2.5, 0], [3, 0]]) near(expressionOpacityAt(time), opacity);
 assert.deepEqual(parseEventSpeaker('호시노(아비도스)'), { name: '호시노', affiliation: '대책위원회' });
-for (const [name, affiliation] of Object.entries({ 호시노: '대책위원회', 유우카: '세미나', 코유키: '세미나', 케이: '초현상특무부', 후부키: '생활안전국', 키쿄: '백화요란 분쟁조정위원회', 히나: '선도부', 마리: '시스터후드' })) {
+for (const [name, affiliation] of Object.entries({ 호두: '왕생당', 호시노: '대책위원회', 유우카: '세미나', 코유키: '세미나', 케이: '초현상특무부', 후부키: '생활안전국', 키쿄: '백화요란 분쟁조정위원회', 히나: '선도부', 마리: '시스터후드' })) {
   assert.deepEqual(parseEventSpeaker(name), { name, affiliation });
 }
 for (const [name, affiliation] of [['Hoshino', 'Foreclosure Task Force'], ['ホシノ', '対策委員会'], ['星野', '对策委员会']]) {

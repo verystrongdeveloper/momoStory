@@ -4,7 +4,7 @@ export type TutorialPage = { id: string; title: string; paragraphs: string[]; ai
 const content: Record<AppLanguage, TutorialPage[]> = {
   ko: [
     { id: 'welcome', title: 'MomoStory', paragraphs: [
-      '블루 아카이브 캐릭터와 대화하고, 그 대화를 바탕으로 인연 스토리를 만드는 비공식 팬 프로그램입니다. AI가 만든 내용은 공식 설정과 다를 수 있습니다.',
+      '블루 아카이브와 원신 캐릭터와 대화하고, 그 대화를 바탕으로 인연 스토리를 만드는 비공식 팬 프로그램입니다. AI가 만든 내용은 공식 설정과 다를 수 있습니다.',
       '아카이브에서 다른 사람의 스토리를 감상할 수도 있습니다. 감상에는 Gemini API 키가 필요하지 않으며, 새 대화와 스토리를 생성할 때만 본인의 키를 사용합니다.',
     ] },
     { id: 'api', title: 'Gemini API 키 발급', aiStudio: true, paragraphs: [
@@ -77,7 +77,7 @@ const content: Record<AppLanguage, TutorialPage[]> = {
     ] },
   ],
   en: [
-    { id: 'welcome', title: 'MomoStory', paragraphs: ['An unofficial fan app for chatting with Blue Archive characters and creating bond stories from your conversations. AI-generated content may differ from the official setting.', 'You can also watch stories in the archive without a Gemini API key. Your own key is required only to generate new chats and stories.'] },
+    { id: 'welcome', title: 'MomoStory', paragraphs: ['An unofficial fan app for chatting with characters from Blue Archive and Genshin Impact and creating bond stories from your conversations. AI-generated content may differ from the official setting.', 'You can also watch stories in the archive without a Gemini API key. Your own key is required only to generate new chats and stories.'] },
     { id: 'api', title: 'Get a Gemini API key', aiStudio: true, paragraphs: ['1. Open Google AI Studio below and sign in with your own Google account.', '2. Create and copy an API key. Follow Google’s instructions for project requirements and availability.', 'Treat your key like a password. Never send it to others or paste it into chats, comments or public scripts. API usage and charges apply to your Google account.'] },
     { id: 'key', title: "Key and AI settings", paragraphs: [
       "Open the gear-shaped Settings icon → AI & conversations → Gemini API key, paste your key, and save. On narrow screens, Settings is in the bottom navigation.",
@@ -108,7 +108,7 @@ const content: Record<AppLanguage, TutorialPage[]> = {
     ] },
   ],
   ja: [
-    { id: 'welcome', title: 'MomoStory', paragraphs: ['ブルーアーカイブのキャラクターと会話し、その会話から絆ストーリーを作る非公式ファンアプリです。AIの生成内容は公式設定と異なる場合があります。', 'アーカイブのストーリー鑑賞にGemini APIキーは不要です。新しい会話やストーリーを生成するときだけ、自分のキーを使用します。'] },
+    { id: 'welcome', title: 'MomoStory', paragraphs: ['「ブルーアーカイブ」と「原神」のキャラクターと会話し、その会話から絆ストーリーを作る非公式ファンアプリです。AIの生成内容は公式設定と異なる場合があります。', 'アーカイブのストーリー鑑賞にGemini APIキーは不要です。新しい会話やストーリーを生成するときだけ、自分のキーを使用します。'] },
     { id: 'api', title: 'Gemini APIキーの取得', aiStudio: true, paragraphs: ['1. 下のボタンでGoogle AI Studioを開き、自分のGoogleアカウントでログインします。', '2. APIキーを作成してコピーします。必要なプロジェクト設定や利用条件はGoogleの案内に従ってください。', 'キーはパスワードと同じです。他人に渡したり、会話・コメント・公開台本に貼り付けたりしないでください。使用量や料金は自分のGoogleアカウントに適用されます。'] },
     { id: 'key', title: "キーとAIの設定", paragraphs: [
       "歯車の設定 → AIと会話 → Gemini APIキーに貼り付けて保存します。狭い画面では設定は下部タブにあります。",
@@ -139,7 +139,7 @@ const content: Record<AppLanguage, TutorialPage[]> = {
     ] },
   ],
   zh: [
-    { id: 'welcome', title: 'MomoStory', paragraphs: ['这是与《蔚蓝档案》角色聊天并根据对话生成羁绊故事的非官方同人应用。AI生成的内容可能与官方设定不同。', '观看档案馆故事不需要Gemini API密钥。只有生成新聊天和故事时才需要使用自己的密钥。'] },
+    { id: 'welcome', title: 'MomoStory', paragraphs: ['这是与《蔚蓝档案》和《原神》的角色聊天并根据对话生成羁绊故事的非官方同人应用。AI生成的内容可能与官方设定不同。', '观看档案馆故事不需要Gemini API密钥。只有生成新聊天和故事时才需要使用自己的密钥。'] },
     { id: 'api', title: '获取Gemini API密钥', aiStudio: true, paragraphs: ['1. 点击下方按钮打开Google AI Studio，用自己的Google账号登录。', '2. 创建并复制API密钥。所需项目配置和可用条件请遵循Google的说明。', '密钥如同密码。不要提供给他人，也不要粘贴到聊天、评论或公开剧本中。API用量及费用计入你的Google账号。'] },
     { id: 'key', title: "密钥与AI设置", paragraphs: [
       "打开齿轮设置 → AI与对话 → Gemini API密钥，粘贴后保存。窄屏的设置位于底部导航。",

@@ -440,6 +440,105 @@
     "rgbaSha256": "c248ab7390a1dc37ccf3349a98dd7b2c3efb6f16d13162e17df54e08e6ba21d1"
   },
   {
+    "file": "assets/images/hutao/hutao_default.webp",
+    "original": "assets/images/hutao/hutao_default.png",
+    "originalBytes": 154866,
+    "bytes": 95102,
+    "size": [
+      288,
+      384
+    ],
+    "rgbaSha256": "b31fc366cbc24ab3ce1e29d63cd2291081b7eb67dd28414d630da920dc583d2f"
+  },
+  {
+    "file": "assets/images/hutao/hutao_embarrassed.webp",
+    "original": "assets/images/hutao/hutao_embarrassed.png",
+    "originalBytes": 156503,
+    "bytes": 96004,
+    "size": [
+      288,
+      384
+    ],
+    "rgbaSha256": "1786e4784161802793c9fe484ca0cb106b7ad534f6360c267ca9089f7e00017e"
+  },
+  {
+    "file": "assets/images/hutao/hutao_grin.webp",
+    "original": "assets/images/hutao/hutao_grin.png",
+    "originalBytes": 155832,
+    "bytes": 95656,
+    "size": [
+      288,
+      384
+    ],
+    "rgbaSha256": "af1a36ce1a5ed91e501f68c16db4e52de97e84f2f3fe42c099d2caea03961d7a"
+  },
+  {
+    "file": "assets/images/hutao/hutao_laugh.webp",
+    "original": "assets/images/hutao/hutao_laugh.png",
+    "originalBytes": 155091,
+    "bytes": 95112,
+    "size": [
+      288,
+      384
+    ],
+    "rgbaSha256": "8fb1d509a762befb340edea19d4a9d2ab7dc1d5a306cc9419297764afb807731"
+  },
+  {
+    "file": "assets/images/hutao/hutao_pout.webp",
+    "original": "assets/images/hutao/hutao_pout.png",
+    "originalBytes": 156542,
+    "bytes": 97796,
+    "size": [
+      288,
+      384
+    ],
+    "rgbaSha256": "d328ea11e6c517a78d0dd554058602df3aef0ed1dc7ccaf3966a6a422cec91cb"
+  },
+  {
+    "file": "assets/images/hutao/hutao_sleepy.webp",
+    "original": "assets/images/hutao/hutao_sleepy.png",
+    "originalBytes": 155645,
+    "bytes": 96560,
+    "size": [
+      288,
+      384
+    ],
+    "rgbaSha256": "e731f196310dfc9639fccb72c90df872f3d3b1b48a0f80cad94866a3781ada7b"
+  },
+  {
+    "file": "assets/images/hutao/hutao_smug.webp",
+    "original": "assets/images/hutao/hutao_smug.png",
+    "originalBytes": 156436,
+    "bytes": 97848,
+    "size": [
+      288,
+      384
+    ],
+    "rgbaSha256": "652de15b1d447767d7eda3428297d2e51893c61629f7fe4f0b889fef4820b19c"
+  },
+  {
+    "file": "assets/images/hutao/hutao_surprised.webp",
+    "original": "assets/images/hutao/hutao_surprised.png",
+    "originalBytes": 155921,
+    "bytes": 98478,
+    "size": [
+      288,
+      384
+    ],
+    "rgbaSha256": "47599a064bf6c24d0373ff717c3cd229a733e9a413034abd8a21629f7aa7d9c6"
+  },
+  {
+    "file": "assets/images/hutao/hutao_wink.webp",
+    "original": "assets/images/hutao/hutao_wink.png",
+    "originalBytes": 154834,
+    "bytes": 95086,
+    "size": [
+      288,
+      384
+    ],
+    "rgbaSha256": "05348f3088ce96a0c5358d7223922d7e11009d6a5e6afa6bd7ef6888b5696477"
+  },
+  {
     "file": "assets/images/kei/kei_crying.webp",
     "original": "assets/images/kei/kei_crying.png",
     "originalBytes": 632381,

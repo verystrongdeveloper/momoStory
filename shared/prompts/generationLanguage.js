@@ -1,3 +1,4 @@
+const { isGenshin } = require('./world');
 const LANGUAGES = { ko: 'Korean', en: 'English', ja: 'Japanese', zh: 'Simplified Chinese' };
 const { speakerLanguageGuide } = require('./speakerNames');
 
@@ -6,7 +7,7 @@ function normalizeGenerationLanguage(value) {
 }
 
 /** Shared by direct REST and Express; never translate the script's machine identifiers. */
-function withGenerationLanguage(instruction, language, mode = 'chat') {
+function withGenerationLanguage(instruction, language, mode = 'chat', character = '') {
   const code = normalizeGenerationLanguage(language);
   const target = LANGUAGES[code];
   // Korean names and affiliations already use their canonical spelling.
@@ -30,7 +31,7 @@ function withGenerationLanguage(instruction, language, mode = 'chat') {
     'Language selection overrides the language of examples, not the character personality, relationships, tone or required output format.',
     'Do not explain or announce the language choice. Do not output a bilingual translation.',
     `Use names, school names and departments in ${target}, including speaker labels, narration and dialogue. Speaker labels contain only the short character name; do not append affiliations or roles in parentheses. The app displays each character's fixed affiliation automatically. Do not leave Korean names or departments in non-Korean output.`,
-    speakerLanguageGuide(code),
+    speakerLanguageGuide(code, isGenshin(character)),
   ];
   if (mode === 'event') rules.push(
     `Write the story title, dialogue, narration and choice text in ${target}. Omit affiliations from speaker labels and speaker metadata.`,

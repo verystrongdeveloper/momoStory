@@ -1,4 +1,5 @@
 const NAMES = {
+  호두: { ko: '호두', en: 'Hu Tao', ja: '胡桃', zh: '胡桃' },
   키쿄: { ko: '키쿄', en: 'Kikyou', ja: 'キキョウ', zh: '桔梗' },
   유우카: { ko: '유우카', en: 'Yuuka', ja: 'ユウカ', zh: '优香' },
   코유키: { ko: '코유키', en: 'Koyuki', ja: 'コユキ', zh: '小雪' },
@@ -9,6 +10,7 @@ const NAMES = {
   마리: { ko: '마리', en: 'Mari', ja: 'マリー', zh: '玛丽' },
 };
 const AFFILIATIONS = {
+  왕생당: { en: 'Wangsheng Funeral Parlor', ja: '往生堂', zh: '往生堂' },
   '백화요란 분쟁조정위원회': { en: 'Hyakkaryouran Resolution Council', ja: '百花繚乱紛争調停委員会', zh: '百花缭乱纠纷调解委员会' },
   백화요란: { en: 'Hyakkaryouran', ja: '百花繚乱', zh: '百花缭乱' },
   '백귀야행 연합학원': { en: 'Hyakkiyako Alliance Academy', ja: '百鬼夜行連合学院', zh: '百鬼夜行联合学园' },
@@ -31,6 +33,7 @@ const AFFILIATIONS = {
   트리니티: { en: 'Trinity', ja: 'トリニティ', zh: '圣三一' },
 };
 const CHARACTER_AFFILIATIONS = {
+  호두: '왕생당',
   키쿄: '백화요란 분쟁조정위원회', 유우카: '세미나', 코유키: '세미나', 케이: '초현상특무부',
   후부키: '생활안전국', 호시노: '대책위원회', 히나: '선도부', 마리: '시스터후드',
 };
@@ -75,7 +78,11 @@ function localizeLabel(label, language) {
   const name = localizedCharacterName(match[1], language);
   return `${name}${match[2] !== undefined ? `(${visibleNames(match[2], language)})` : ''} `;
 }
-function speakerLanguageGuide(language) {
+function speakerLanguageGuide(language, genshin = false) {
+  if (genshin) {
+    const traveler = { en: 'Traveler', ja: '旅人', zh: '旅行者' };
+    return `호두 => ${NAMES.호두[language]}; 여행자 => ${traveler[language]}; 왕생당 => ${AFFILIATIONS.왕생당[language]}`;
+  }
   return Object.entries(NAMES).map(([key, values]) => `${key} => ${values[language] || key}`).join('; ')
     + '. Affiliations: ' + Object.entries(AFFILIATIONS).map(([key, values]) => `${key} => ${values[language] || key}`).join('; ');
 }

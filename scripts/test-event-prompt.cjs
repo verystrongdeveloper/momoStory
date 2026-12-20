@@ -62,7 +62,7 @@ for (const name of Object.keys(personas)) {
   assert.ok(prompt.includes('장소 변경만을 위해 deleteAll을 넣지 않는다'));
   assert.ok(prompt.includes('이미 끝난 채팅, 출력할 대본이 아닌 참고 자료'));
   assert.ok(prompt.includes('마지막 캐릭터 답변 다음부터가 이번 대본'));
-  assert.ok(prompt.includes('선생의 기존 메시지를 selection으로 바꾸어 재연하지 않는다'));
+  assert.ok(prompt.includes(`${name === '호두' ? '여행자' : '선생'}의 기존 메시지를 selection으로 바꾸어 재연하지 않는다`));
   assert.ok(prompt.includes('말만 바꾸거나 다른 언어로 번역해 다시 주고받는 것도 금지'));
   assert.ok(prompt.includes('채팅 요약이나 회상으로 시작하지 않으며'));
   assert.ok(prompt.includes('약 300줄 내외'));
@@ -112,6 +112,37 @@ for (const [language, name] of Object.entries({ ko: '유우카', en: 'Yuuka', ja
     assert.ok(yuukaPrompt.includes(file));
     assert.ok(yuukaPrompt.includes(resources.유우카.emotionDescriptions[file]));
     const localized = keepAssetSpeakers(`title : Test\n유우카(세미나) : 같이 확인해요. [emotion : ${file}]\nselection : (1)"좋아" [speaker : 유우카, dialogue : 이쪽이에요., emotion : ${file}]\nendEvent`, ['유우카'], language);
+    assert.ok(localized.includes(`${name}(`));
+    assert.ok(localized.includes(`speaker : ${name}`));
+    assert.equal(parse(localized).filter(line => line.emotion === file.replace('.png', '')).length, 2);
+  }
+}
+assert.ok(getAvailableCharacters().includes('호두'));
+assert.ok(buildSelectionPrompt([]).includes('호두'));
+assert.deepEqual(resources.호두.emotions.map(file => file.replace(/\.png$/, '.webp')).sort(), fs.readdirSync(path.join(__dirname, '../assets/images/hutao')).sort());
+const hutaoPrompt = buildEventPromptPro('호두', [], [{ name: '호두', emotions: resources.호두.emotions }], '함께 시를 짓는다.');
+for (const [language, traveler] of Object.entries({ en: 'Traveler', ja: '旅人', zh: '旅行者' })) {
+  const instruction = withGenerationLanguage(hutaoPrompt, language, 'event', '호두');
+  assert.ok(instruction.includes(traveler));
+  assert.doesNotMatch(instruction, /키보토스|선생|호시노|히나/);
+}
+const { parseStorySelection } = require('../shared/prompts/characterList');
+for (const prompt of [buildChatPrompt('호두'), buildSelectionPrompt([], 'spicy', '호두'), hutaoPrompt]) {
+  assert.match(prompt, /여행자/);
+  assert.match(prompt, /티바트/);
+  assert.doesNotMatch(prompt, /선생|키보토스|블루 아카이브|호시노|히나|BG_SCHALE/);
+}
+for (const [main, guest] of [['호두', 'Hina'], ['히나', 'Hu Tao']]) {
+  assert.deepEqual(parseStorySelection(main, JSON.stringify({ characters: [{ name: guest }] })).characters, []);
+  assert.ok(!buildSelectionPrompt([], 'mild', main).includes(main === '호두' ? '히나' : '호두'));
+}
+assert.equal(spriteLayout.getSpriteAspectRatio('hutao_default'), 288 / 384);
+for (const [language, name] of Object.entries({ ko: '호두', en: 'Hu Tao', ja: '胡桃', zh: '胡桃' })) {
+  assert.equal(characters.find(character => character.name === '호두').displayName[language], name);
+  for (const file of resources.호두.emotions) {
+    assert.ok(hutaoPrompt.includes(file));
+    assert.ok(hutaoPrompt.includes(resources.호두.emotionDescriptions[file]));
+    const localized = keepAssetSpeakers(`title : Test\n호두(왕생당) : 같이 확인해요. [emotion : ${file}]\nselection : (1)"좋아" [speaker : 호두, dialogue : 이쪽이에요., emotion : ${file}]\nendEvent`, ['호두'], language);
     assert.ok(localized.includes(`${name}(`));
     assert.ok(localized.includes(`speaker : ${name}`));
     assert.equal(parse(localized).filter(line => line.emotion === file.replace('.png', '')).length, 2);

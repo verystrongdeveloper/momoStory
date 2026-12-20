@@ -31,6 +31,10 @@ const invalid = (changes, code) => assert.throws(() => validatePublicStory({ ...
     validatePublicStory({ ...yuuka, script: `title : Test\n${speaker}(세미나) : hi [emotion : ${emotion}]\nselection : (1)"Hi" [speaker : ${speaker}, dialogue : Hello, emotion : ${emotion}]\nendEvent` }, assets);
   }
   invalid({ ...yuuka, script: 'title : Test\n유우카 : hi [emotion : yuuka_missing.png]\nendEvent' }, 'INVALID_ASSET');
+  const hutao = { ...sample, clientId: 'hutao', character: '호두', script: 'title : Test\nHu Tao : Hi [emotion : hutao_wink.png]\nselection : (1)"Hi" [speaker : Hu Tao, dialogue : Hello, emotion : hutao_grin.png]\nendEvent' };
+  for (const speaker of ['호두', 'Hu Tao', '胡桃']) {
+    assert.equal(validatePublicStory({ ...hutao, script: hutao.script.replaceAll('Hu Tao', speaker) }, assets).character, '호두');
+  }
   const kikyou = { ...sample, clientId: 'kikyou', character: '키쿄', script: 'title : Test\n키쿄(백화요란 분쟁조정위원회) : 함께 확인해요. [emotion : kikyou_default.png]\nendEvent' };
   for (const speaker of ['키쿄', 'Kikyou', 'キキョウ', '桔梗']) for (const emotion of assets.emotions.키쿄) {
     validatePublicStory({ ...kikyou, script: `title : Test\n${speaker}(백화요란 분쟁조정위원회) : hi [emotion : ${emotion}]\nselection : (1)"Hi" [speaker : ${speaker}, dialogue : Hello, emotion : ${emotion}]\nendEvent` }, assets);
@@ -183,6 +187,7 @@ const invalid = (changes, code) => assert.throws(() => validatePublicStory({ ...
     await db.exec(fs.readFileSync(path.join(root, 'supabase/migrations/202610250001_community_my_posts.sql'), 'utf8'));
     await db.exec(fs.readFileSync(path.join(root, 'supabase/migrations/202610260001_add_yuuka.sql'), 'utf8'));
     await db.exec(fs.readFileSync(path.join(root, 'supabase/migrations/202610260002_add_kikyou.sql'), 'utf8'));
+    await db.exec(fs.readFileSync(path.join(root, 'supabase/migrations/202612200001_add_hutao.sql'), 'utf8'));
     const actor = '11111111-1111-4111-8111-111111111111', other = '22222222-2222-4222-8222-222222222222';
     await db.query('insert into auth.users values($1),($2)', [actor, other]);
     await db.query("insert into public.community_posts(author, client_id, title, character, script) values($1, 'mari-migration-check', 'Mari', '마리', 'test')", [actor]);
@@ -199,6 +204,11 @@ const invalid = (changes, code) => assert.throws(() => validatePublicStory({ ...
     assert.equal(yuukaPage.posts[0].character, '유우카');
     assert.equal((await rpc('detail', { id: yuukaPost.id }, yuukaActor)).script, yuuka.script);
     await rpc('deletePost', { id: yuukaPost.id }, yuukaActor);
+    const hutaoActor = 'a0a2bf42-ed03-4511-a19d-3e8467533c38';
+    await db.query('insert into auth.users values($1)', [hutaoActor]);
+    const hutaoPost = await rpc('publish', hutao, hutaoActor);
+    assert.equal((await rpc('detail', { id: hutaoPost.id }, hutaoActor)).script, hutao.script);
+    await rpc('deletePost', { id: hutaoPost.id }, hutaoActor);
     const kikyouActor = '77777777-7777-4777-8777-777777777777';
     await db.query('insert into auth.users values($1)', [kikyouActor]);
     const kikyouPost = await rpc('publish', kikyou, kikyouActor);

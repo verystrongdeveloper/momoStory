@@ -21,6 +21,20 @@ export interface Character {
 
 export const CHARACTERS: Character[] = [
   {
+    name: '호두',
+    status: '시 한 수 지으러 가는 길~',
+    displayName: { ko: '호두', en: 'Hu Tao', ja: '胡桃', zh: '胡桃' },
+    displayStatus: { ko: '시 한 수 지으러 가는 길~', en: 'Off to write a little poem~', ja: '詩を一首詠みに行ってくるよ～', zh: '出门作首诗去喽～' },
+    image: require('../assets/images/hutao/hutao_default.webp'),
+    avatar: {
+      image: require('../assets/images/hutao/hutao_wink.webp'),
+      fit: 'contain',
+      scale: 3.0,
+      offsetY: 0.46,
+      backgroundColor: '#fae5de',
+    },
+  },
+  {
     name: '키쿄',
     status: '잠깐 햇볕을 쬐는 중.',
     displayName: { ko: '키쿄', en: 'Kikyou', ja: 'キキョウ', zh: '桔梗' },

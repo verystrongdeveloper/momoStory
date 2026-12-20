@@ -8,6 +8,7 @@ const FALLBACK_ASPECT_RATIO = 717 / 1280;
  * relying on a platform-specific Image resolver at render time.
  */
 const ASPECT_RULES: Array<[RegExp, number]> = [
+  [/^hutao_/, 288 / 384],
   [/^hoshino_swimsuit_/, 800 / 1002],
   [/^hoshino_/, 373 / 668],
   [/^hina_/, 572 / 1024],

@@ -136,6 +136,17 @@
     "sweat.png"
   ],
   "emotions": {
+    "호두": [
+      "hutao_default.png",
+      "hutao_laugh.png",
+      "hutao_grin.png",
+      "hutao_wink.png",
+      "hutao_surprised.png",
+      "hutao_pout.png",
+      "hutao_embarrassed.png",
+      "hutao_smug.png",
+      "hutao_sleepy.png"
+    ],
     "키쿄": [
       "kikyou_default.png",
       "kikyou_serious.png",

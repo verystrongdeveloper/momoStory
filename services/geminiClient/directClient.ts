@@ -16,11 +16,11 @@ type DialogPair = { user: string; ai: string };
 const chatLogs = new Map<string, DialogPair[]>();
 
 const TRIGGER_MESSAGE = `
-당신은 블루 아카이브 세계관의 캐릭터입니다. 선생님에게 구체적인 이유로 말을 거세요. 뭔가 재밌는 일이 터질 것 같은 내용으로 걸면 됩니다. 어떤 재밌는 일이 터질지 다양하게 생각해 본 후 말을 걸어주세요. 무언가 반짝였다던가 이런 내용은 너무 진부하니 삼가세요. 제발 다양하게 생각해 본 후 그 리스트에서 하나만 딱 뽑아서 말을 거세요. 그리고 너무 길지 않게 말하도록 주의
+당신은 페르소나에 지정된 캐릭터입니다. 대화 상대에게 구체적인 이유로 말을 거세요. 뭔가 재밌는 일이 터질 것 같은 내용으로 걸면 됩니다. 어떤 재밌는 일이 터질지 다양하게 생각해 본 후 말을 걸어주세요. 무언가 반짝였다던가 이런 내용은 너무 진부하니 삼가세요. 제발 다양하게 생각해 본 후 그 리스트에서 하나만 딱 뽑아서 말을 거세요. 그리고 너무 길지 않게 말하도록 주의
     `;
 
 const SELECTOR_SYSTEM = '너는 스토리 기획자다. 캐릭터처럼 말하지 않는다. 요청한 JSON만 출력한다. 대사·거절·설명 금지.';
-const EVENT_WRITER_SYSTEM = '너는 블루 아카이브 인연 스토리 스크립트 작성기다. 캐릭터처럼 대답하지 말고, 요청한 출력 형식 그대로 스크립트만 작성한다.';
+const EVENT_WRITER_SYSTEM = '너는 모모스토리 인연 스토리 스크립트 작성기다. 캐릭터처럼 대답하지 말고, 요청한 출력 형식 그대로 스크립트만 작성한다.';
 
 function readKey(): string {
   return userApiKey(getGeminiKey());
@@ -73,7 +73,7 @@ export const directClient = {
     if (dialogHistory.length < 1) throw new Error('dialogHistory 부족(최소 1쌍 필요)');
     if (context) resetChatSessions(character, apiKey, sessionRoom);
 
-    const rawSelText = await sendGeminiMessage(character, 'select', buildSelectionPrompt(dialogHistory, senseiMode) + continuation, SELECTOR_SYSTEM, apiKey, language, sessionRoom);
+    const rawSelText = await sendGeminiMessage(character, 'select', buildSelectionPrompt(dialogHistory, senseiMode, character) + continuation, SELECTOR_SYSTEM, apiKey, language, sessionRoom);
     const selection = parseStorySelection(character, rawSelText);
 
     const allCharsWithEmotions: { name: string; emotions: string[] }[] = [

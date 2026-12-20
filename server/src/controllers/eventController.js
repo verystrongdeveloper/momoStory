@@ -10,7 +10,7 @@ const { normalizeSenseiMode } = require('../../../shared/senseiMode');
 const { conversationContext, dialogPairs, continuationText } = require('../../../shared/conversation');
 
 const SELECTOR_SYSTEM = `너는 스토리 기획자다. 캐릭터처럼 말하지 않는다. 요청한 JSON만 출력한다. 대사·거절·설명 금지.`;
-const EVENT_WRITER_SYSTEM = `너는 블루 아카이브 인연 스토리 스크립트 작성기다. 캐릭터처럼 대답하지 말고, 요청한 출력 형식 그대로 스크립트만 작성한다.`;
+const EVENT_WRITER_SYSTEM = `너는 모모스토리 인연 스토리 스크립트 작성기다. 캐릭터처럼 대답하지 말고, 요청한 출력 형식 그대로 스크립트만 작성한다.`;
 
 exports.createEvent = async (req, res) => {
   const { character } = req.body;
@@ -34,7 +34,7 @@ exports.createEvent = async (req, res) => {
     if (context) resetChatSessions(character, apiKey, sessionRoom);
     /* 1) 등장 인물 선정 — 캐릭터 채팅 세션과 분리한다 */
     const selector = await getChat(character, 'select', SELECTOR_SYSTEM, apiKey, req.body.language, sessionRoom);
-    const selPrompt = buildSelectionPrompt(dialogHistory, senseiMode) + continuation;
+    const selPrompt = buildSelectionPrompt(dialogHistory, senseiMode, character) + continuation;
     console.log('🧠 [등장 인물 선정 프롬프트]');
     console.log(selPrompt);
     const selRes = await selector.sendMessage(selPrompt);

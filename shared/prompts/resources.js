@@ -3,6 +3,24 @@
 // 프론트 constants/eventAssets.ts 의 키와 반드시 일치해야 한다.
 
 const resources = {
+  호두: {
+    emotions: [
+      'hutao_default.png', 'hutao_laugh.png', 'hutao_grin.png',
+      'hutao_wink.png', 'hutao_surprised.png', 'hutao_pout.png',
+      'hutao_embarrassed.png', 'hutao_smug.png', 'hutao_sleepy.png',
+    ],
+    emotionDescriptions: {
+      'hutao_default.png': '눈을 뜨고 살짝 미소 짓는 평소 모습. 인사와 경청.',
+      'hutao_laugh.png': '두 눈을 감고 활짝 웃음. 즐겁거나 농담이 통했을 때.',
+      'hutao_grin.png': '눈꼬리를 살짝 올리고 이를 보이며 웃음. 짓궂은 장난을 제안할 때.',
+      'hutao_wink.png': '한쪽 눈을 찡긋함. 비밀을 나누거나 안심시킬 때.',
+      'hutao_surprised.png': '눈과 입이 동그래짐. 뜻밖의 소식에 놀람.',
+      'hutao_pout.png': '볼을 부풀리고 입을 삐죽임. 가벼운 불만이나 토라짐.',
+      'hutao_embarrassed.png': '얼굴이 붉어지고 입매가 떨림. 예상 못 한 칭찬에 당황함.',
+      'hutao_smug.png': '눈을 가늘게 뜨고 씩 웃음. 계획이 맞아떨어져 의기양양함.',
+      'hutao_sleepy.png': '눈꺼풀이 내려오고 옅게 미소 지음. 나른하거나 졸림.',
+    },
+  },
   키쿄: {
     emotions: [
       'kikyou_default.png', 'kikyou_serious.png', 'kikyou_frustrated.png',

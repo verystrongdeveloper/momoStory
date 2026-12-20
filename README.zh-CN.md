@@ -12,7 +12,7 @@
   <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/verystrongdeveloper/momoStory?style=for-the-badge&label=Release"></a>
 </p>
 
-<p align="center"><a href="https://github.com/verystrongdeveloper/momoStory/releases/latest">全部下载与更新记录</a></p>
+<p align="center"><a href="https://verystrongdeveloper.github.io/momoStory/?lang=zh">项目主页</a> · <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest">全部下载与更新记录</a></p>
 
 | 在 MomoTalk 中与学生聊天 | 体验由对话生成的羁绊剧情 |
 | :---: | :---: |

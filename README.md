@@ -12,7 +12,7 @@
   <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/verystrongdeveloper/momoStory?style=for-the-badge&label=Release"></a>
 </p>
 
-<p align="center"><a href="https://github.com/verystrongdeveloper/momoStory/releases/latest">전체 다운로드 및 변경 기록</a></p>
+<p align="center"><a href="https://verystrongdeveloper.github.io/momoStory/?lang=ko">모모스토리 홈페이지</a> · <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest">전체 다운로드 및 변경 기록</a></p>
 
 | 학생과 모모톡으로 대화하기 | 이어지는 인연 스토리 플레이하기 |
 | :---: | :---: |

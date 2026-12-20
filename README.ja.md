@@ -12,7 +12,7 @@
   <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/verystrongdeveloper/momoStory?style=for-the-badge&label=Release"></a>
 </p>
 
-<p align="center"><a href="https://github.com/verystrongdeveloper/momoStory/releases/latest">ダウンロード一覧・更新履歴</a></p>
+<p align="center"><a href="https://verystrongdeveloper.github.io/momoStory/?lang=ja">紹介サイト</a> · <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest">ダウンロード一覧・更新履歴</a></p>
 
 | モモトークで生徒と会話 | 会話の続きが絆ストーリーに |
 | :---: | :---: |

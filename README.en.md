@@ -12,7 +12,7 @@ Chat with a Blue Archive student, then play the next scene as Sensei. MomoStory 
   <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/verystrongdeveloper/momoStory?style=for-the-badge&label=Release"></a>
 </p>
 
-<p align="center"><a href="https://github.com/verystrongdeveloper/momoStory/releases/latest">All downloads and release notes</a></p>
+<p align="center"><a href="https://verystrongdeveloper.github.io/momoStory/?lang=en">Visit the website</a> · <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest">All downloads and release notes</a></p>
 
 | Chat with a student in MomoTalk | Play the relationship story that follows |
 | :---: | :---: |

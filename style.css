@@ -96,3 +96,6 @@ html[lang=ja] h1,html[lang=zh] h1{font-size:clamp(32px,3.6vw,54px)}
 .mp4{display:inline-block;margin-top:14px;font-weight:700;color:#b93863}
 .note.watch{margin-right:10px;color:#b93863;font-weight:750}
 @media(max-width:820px){.showcase{display:flex;flex-direction:column;gap:40px;margin-top:24px}#demo{width:min(100%,320px,39vh)}.screens{width:100%}}
+
+.custom-story{max-width:820px;margin:40px auto 0;padding:26px 20px;background:white;border-radius:18px}
+.custom-story strong{font-size:19px}.custom-story p{margin:6px auto 12px;color:var(--sub)}.custom-story a{color:#b93863;font-weight:700}

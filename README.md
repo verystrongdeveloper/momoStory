@@ -7,6 +7,8 @@
 MomoStory는 서브컬처 게임 캐릭터와 대화하고 그다음 이야기를 직접 플레이하는 비공식 팬 프로젝트입니다. AI가 대화 속 약속이나 고민을 바탕으로 선택지와 연출이 있는 에피소드를 만듭니다.
 
 > **현재는 블루 아카이브만 지원합니다.** 학생 8명과 모모톡을 나누고 선생님의 시점에서 인연 스토리를 즐길 수 있습니다. 앞으로 다른 서브컬처 게임으로 지원 범위를 넓힐 예정입니다.
+>
+> **API 키 없이 체험하기 · v1.5.4+** · 튜토리얼에서 호시노와 두 가지 인연 스토리를 즐겨 보세요.
 
 <p align="center">
   <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest/download/MomoStory.exe"><img alt="Windows · EXE" src="https://img.shields.io/badge/Windows%20·%20EXE-1769AA?style=for-the-badge"></a>
@@ -31,11 +33,18 @@ MomoStory는 서브컬처 게임 캐릭터와 대화하고 그다음 이야기�
 
 </details>
 
-## 첫 번째 인연 스토리 만들기
+## API 키 없이 체험하기
 
 1. Windows에서는 위의 EXE를 실행하거나 릴리즈에서 설치 파일을 받으세요. Android에서는 APK를 설치하세요.
-2. [Google AI Studio](https://aistudio.google.com/apikey)에서 본인의 Gemini API 키를 발급받아 앱의 **설정 → AI 및 대화**에 붙여넣고 저장하세요.
-3. 학생을 고르고 한 번 이상 대화를 주고받으세요. 예를 들어 호시노에게 “다음 휴일에 수족관 갈까?”라고 물어보세요. 답장이 오면 **인연 스토리**를 눌러 둘의 약속이 어떤 사건으로 이어지는지 확인하세요.
+2. 첫 실행 시 사용 방법 첫 페이지에서 **API 키 없이 체험하기**를 누르세요. 다시 열려면 **설정 → 안내 → 사용 방법**으로 이동하세요.
+3. 호시노와 바다에 가기로 약속하고 답장을 골라 보세요. 파도를 세거나 조개껍데기를 찾는 두 가지 인연 스토리를 즐길 수 있어요.
+
+체험은 미리 준비된 대본으로 진행되며, 체험 내용을 저장하거나 Gemini에 전송하지 않습니다.
+
+### 자유 대화와 새 스토리 생성
+
+1. [Google AI Studio](https://aistudio.google.com/apikey)에서 본인의 Gemini API 키를 발급받아 앱의 **설정 → AI 및 대화**에 붙여넣고 저장하세요.
+2. 학생을 고르고 한 번 이상 대화를 주고받으세요. 예를 들어 호시노에게 “다음 휴일에 수족관 갈까?”라고 물어보세요. 답장이 오면 **인연 스토리**를 눌러 둘의 약속이 어떤 사건으로 이어지는지 확인하세요.
 
 > 대화와 스토리 생성에 Gemini Helium을 사용합니다. 무료로 이용하려면 결제가 연결되지 않은 프로젝트의 키를 사용하세요. 무료 사용량에는 한도가 있습니다.
 >
@@ -69,7 +78,7 @@ MomoStory는 서브컬처 게임 캐릭터와 대화하고 그다음 이야기�
 
 - Node.js 22.x (22.13.0 이상, 릴리스 CI 기준)
 - npm
-- Gemini API 키
+- Gemini API 키는 자유 대화와 새 스토리 생성에만 필요합니다.
 
 ### 설치 및 실행
 
@@ -81,7 +90,7 @@ npm ci --prefix server
 npm run web
 ```
 
-브라우저·Android 에뮬레이터·Expo Go 중 원하는 환경에서 실행할 수 있습니다. 앱을 연 뒤 **설정**에서 본인의 Gemini API 키를 입력하면 대화를 시작할 수 있습니다.
+브라우저·Android 에뮬레이터·Expo Go 중 원하는 환경에서 실행할 수 있습니다.
 
 Expo Go에서는 일부 기능을 확인할 수 있지만, Android 네이티브 영상 저장은 개발 빌드 또는 배포 APK가 필요합니다. Windows 빌드에는 Rust와 Windows C++ 빌드 도구, Android 빌드에는 JDK 17 이상과 Android SDK가 필요합니다.
 

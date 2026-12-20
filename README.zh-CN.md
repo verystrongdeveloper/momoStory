@@ -7,6 +7,8 @@
 MomoStory 是一个面向二次元游戏玩家的非官方同人项目。你可以和角色聊天，再由 AI 把对话里的约定和烦恼写成带有选项、配乐和表情演出的故事。
 
 > **目前仅支持《蔚蓝档案》。** 你可以通过 MomoTalk 与八名学生聊天，以老师的视角体验羁绊剧情。我们计划逐步支持更多二次元游戏。
+>
+> **免 API 密钥体验 · v1.5.4+** · 在教程中体验与星野的两段羁绊剧情。
 
 <p align="center">
   <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest/download/MomoStory.exe"><img alt="Windows · EXE" src="https://img.shields.io/badge/Windows%20·%20EXE-1769AA?style=for-the-badge"></a>
@@ -31,11 +33,18 @@ MomoStory 是一个面向二次元游戏玩家的非官方同人项目。你可�
 
 </details>
 
-## 开启第一段羁绊剧情
+## 免 API 密钥体验
 
 1. Windows 用户可直接运行上方的 EXE，或从发布页下载安装程序。Android 用户请安装 APK。
-2. 打开 [Google AI Studio](https://aistudio.google.com/apikey) → 创建自己的 Gemini API 密钥，粘贴到应用的**设置 → AI与对话**中并保存。
-3. 选择一名学生，至少聊一个来回。试着问星野：“下个休息日一起去水族馆怎么样？”收到回复后，点击**羁绊剧情**，看看这次约定会带来怎样的故事。
+2. 在首次启动时的使用方法第一页点击 **「免 API 密钥体验」**。也可以通过 **设置 → 帮助 → 使用方法** 再次打开。
+3. 和星野约好去海边，再选择回复。数海浪或捡贝壳，两种选择对应两段不同的羁绊剧情。
+
+体验模式使用预设剧本，不会保存体验内容，也不会将其发送至 Gemini。
+
+### 自由聊天与生成新剧情
+
+1. 打开 [Google AI Studio](https://aistudio.google.com/apikey) → 创建自己的 Gemini API 密钥，粘贴到应用的**设置 → AI与对话**中并保存。
+2. 选择一名学生，至少聊一个来回。试着问星野：“下个休息日一起去水族馆怎么样？”收到回复后，点击**羁绊剧情**，看看这次约定会带来怎样的故事。
 
 > 聊天和剧情生成均使用 Gemini Helium。如需免费使用，请使用未启用结算的项目密钥。免费用量有限。
 >
@@ -69,7 +78,7 @@ MomoStory 是一个面向二次元游戏玩家的非官方同人项目。你可�
 
 - Node.js 22.x（22.13.0或更高的22.x版本，与发布CI使用的主版本一致）
 - npm
-- 您自己的Gemini API密钥
+- 仅自由聊天和生成新剧情需要自己的 Gemini API 密钥。
 
 ### 安装与运行
 
@@ -81,7 +90,7 @@ npm ci --prefix server
 npm run web
 ```
 
-可选择浏览器、Android模拟器或Expo Go运行。打开应用后，在**设置**中输入您自己的Gemini API密钥即可开始聊天。
+可选择浏览器、Android模拟器或Expo Go运行。
 
 Expo Go可用于预览部分功能，但Android原生视频保存需要开发构建或正式发布的APK。构建Windows版本需要Rust及Windows C++构建工具；构建Android版本需要JDK 17或更高版本及Android SDK。
 

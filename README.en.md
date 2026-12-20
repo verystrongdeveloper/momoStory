@@ -7,6 +7,8 @@
 MomoStory is an unofficial fan project for fans of anime-style games. Chat with a character and let AI turn a promise or a running joke into a scene with music, expressions and dialogue choices.
 
 > **Currently supports Blue Archive only.** Chat with eight students in MomoTalk and play their relationship stories as Sensei. We plan to add support for more games over time.
+>
+> **Try without an API key · v1.5.4+** · Play two scripted stories with Hoshino in the tutorial.
 
 <p align="center">
   <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest/download/MomoStory.exe"><img alt="Windows · EXE" src="https://img.shields.io/badge/Windows%20·%20EXE-1769AA?style=for-the-badge"></a>
@@ -31,11 +33,18 @@ MomoStory is an unofficial fan project for fans of anime-style games. Chat with 
 
 </details>
 
-## Play your first story
+## Try without an API key
 
 1. On Windows, run the EXE above or get the installer from Releases. On Android, install the APK.
-2. Open [Google AI Studio](https://aistudio.google.com/apikey) → Create your own Gemini API key, then paste it into **Settings → AI & conversations** and save it.
-3. Pick a student and exchange at least one message. Try asking Hoshino, “Want to go to the aquarium on our next day off?” After she replies, start a **relationship story** to see where the plan takes you.
+2. On the first page of the tutorial, select **Try without an API key**. Reopen it anytime under **Settings → Help → How to use**.
+3. Make plans with Hoshino and pick a reply. Count waves or hunt for seashells in two different beach stories.
+
+The demo uses scripted dialogue. It does not save the conversation or send it to Gemini.
+
+### Chat freely and generate new stories
+
+1. Open [Google AI Studio](https://aistudio.google.com/apikey) → Create your own Gemini API key, then paste it into **Settings → AI & conversations** and save it.
+2. Pick a student and exchange at least one message. Try asking Hoshino, “Want to go to the aquarium on our next day off?” After she replies, start a **relationship story** to see where the plan takes you.
 
 > Chat and story generation use Gemini Helium. For free access, use a key from a project without billing. Free usage limits apply.
 >
@@ -69,7 +78,7 @@ Enjoyed your story? Give MomoStory a **Star ⭐** or [tell us which game and cha
 
 - Node.js 22.x, version 22.13.0 or later in that release line (matching release CI)
 - npm
-- Your own Gemini API key
+- A personal Gemini API key is only needed for free-form chat and new story generation.
 
 ### Install and run
 
@@ -81,7 +90,7 @@ npm ci --prefix server
 npm run web
 ```
 
-Choose a browser, Android emulator, or Expo Go to try the app. Enter your Gemini API key in **Settings** to start chatting.
+Choose a browser, Android emulator, or Expo Go to try the app.
 
 Expo Go can preview some features, but native Android video saving requires a development build or the released APK. Windows builds require Rust and Windows C++ build tools. Android builds require JDK 17 or later and the Android SDK.
 

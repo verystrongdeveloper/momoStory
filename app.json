@@ -2,7 +2,7 @@
   "expo": {
     "name": "MomoStory",
     "slug": "momostory",
-    "version": "1.5.2",
+    "version": "1.5.3",
     "orientation": "default",
     "scheme": "momostory",
     "userInterfaceStyle": "automatic",
@@ -13,7 +13,7 @@
     "icon": "./public/icon-512.png",
     "android": {
       "permissions": ["android.permission.POST_NOTIFICATIONS"],
-      "versionCode": 25,
+      "versionCode": 26,
       "package": "com.momostory.app",
       "adaptiveIcon": {
         "foregroundImage": "./public/icon-512.png",

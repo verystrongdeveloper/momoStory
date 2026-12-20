@@ -16,9 +16,20 @@ MomoStory is an unofficial fan project for fans of anime-style games. Chat with 
 
 <p align="center"><a href="https://verystrongdeveloper.github.io/momoStory/?lang=en">Visit the website</a> · <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest">All downloads and release notes</a></p>
 
+<p align="center">
+  <a href="https://verystrongdeveloper.github.io/momoStory/?lang=en#demo"><img src="website/media/demo/en-preview.jpg" alt="English demo · 30 sec" width="740"></a>
+</p>
+
+<p align="center"><a href="https://verystrongdeveloper.github.io/momoStory/?lang=en#demo"><strong>▶ English demo · 30 sec</strong></a> · <a href="https://verystrongdeveloper.github.io/momoStory/media/demo/en.mp4">MP4</a></p>
+
+<details>
+<summary>View app screenshots</summary>
+
 | Chat with a student in MomoTalk | Play the relationship story that follows |
 | :---: | :---: |
 | [![Chat with a student in MomoTalk](docs/screenshots/character-chat.png)](docs/screenshots/character-chat.png) | [![Play the relationship story that follows](docs/screenshots/bond-event.png)](docs/screenshots/bond-event.png) |
+
+</details>
 
 ## Play your first story
 

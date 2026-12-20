@@ -16,9 +16,20 @@ MomoStory는 서브컬처 게임 캐릭터와 대화하고 그다음 이야기�
 
 <p align="center"><a href="https://verystrongdeveloper.github.io/momoStory/?lang=ko">모모스토리 홈페이지</a> · <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest">전체 다운로드 및 변경 기록</a></p>
 
+<p align="center">
+  <a href="https://verystrongdeveloper.github.io/momoStory/?lang=ko#demo"><img src="website/media/demo/ko-preview.jpg" alt="한국어 시연 영상 · 30초" width="740"></a>
+</p>
+
+<p align="center"><a href="https://verystrongdeveloper.github.io/momoStory/?lang=ko#demo"><strong>▶ 한국어 시연 영상 · 30초</strong></a> · <a href="https://verystrongdeveloper.github.io/momoStory/media/demo/ko.mp4">MP4</a></p>
+
+<details>
+<summary>앱 화면 자세히 보기</summary>
+
 | 학생과 모모톡으로 대화하기 | 이어지는 인연 스토리 플레이하기 |
 | :---: | :---: |
 | [![학생과 모모톡으로 대화하기](docs/screenshots/character-chat.png)](docs/screenshots/character-chat.png) | [![이어지는 인연 스토리 플레이하기](docs/screenshots/bond-event.png)](docs/screenshots/bond-event.png) |
+
+</details>
 
 ## 첫 번째 인연 스토리 만들기
 

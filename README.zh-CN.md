@@ -16,9 +16,20 @@ MomoStory 是一个面向二次元游戏玩家的非官方同人项目。你可�
 
 <p align="center"><a href="https://verystrongdeveloper.github.io/momoStory/?lang=zh">项目主页</a> · <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest">全部下载与更新记录</a></p>
 
+<p align="center">
+  <a href="https://verystrongdeveloper.github.io/momoStory/?lang=zh#demo"><img src="website/media/demo/en-preview.jpg" alt="英语演示视频 · 30 秒" width="740"></a>
+</p>
+
+<p align="center"><a href="https://verystrongdeveloper.github.io/momoStory/?lang=zh#demo"><strong>▶ 英语演示视频 · 30 秒</strong></a> · <a href="https://verystrongdeveloper.github.io/momoStory/media/demo/en.mp4">MP4</a></p>
+
+<details>
+<summary>查看应用截图</summary>
+
 | 在 MomoTalk 中与学生聊天 | 体验由对话生成的羁绊剧情 |
 | :---: | :---: |
 | [![在 MomoTalk 中与学生聊天](docs/screenshots/character-chat.png)](docs/screenshots/character-chat.png) | [![体验由对话生成的羁绊剧情](docs/screenshots/bond-event.png)](docs/screenshots/bond-event.png) |
+
+</details>
 
 ## 开启第一段羁绊剧情
 

@@ -2,6 +2,8 @@ const $ = selector => document.querySelector(selector);
 const ids = ['hoshino','hina','yuuka','mari','kikyou','koyuki','kei','fubuki'];
 const languages = ['ko','en','ja','zh'];
 const copy = {
+  demo:["한국어 시연 영상 · 30초","English demo · 30 sec","日本語デモ動画 · 30秒","英语演示视频 · 30 秒"],
+  watch:["시연 영상","Demo","デモ動画","演示视频"],
   preview:['기능 소개','Preview','機能紹介','功能介绍'],
   guide:['시작하기','Get started','始め方','开始使用'],
   support:["현재는 블루 아카이브만 지원합니다","Currently supports Blue Archive only","現在はブルーアーカイブのみ対応","目前仅支持《蔚蓝档案》"],
@@ -83,6 +85,18 @@ function localize(code){
     d.lastChild.textContent=a;
     return d;
   }));
+  const video = $('#demo video');
+  const demoLang = lang === 3 ? 'en' : languages[lang];
+  const path = 'media/demo/' + demoLang;
+  video.setAttribute('aria-label',copy.demo[lang]);
+  if (video.lang !== demoLang) {
+    video.pause();
+    video.lang = demoLang;
+    video.poster = path + '.jpg';
+    video.src = path + '.mp4';
+    $('.mp4').href = video.src;
+    $('.mp4').download = 'MomoStory-' + demoLang.toUpperCase() + '.mp4';
+  }
   showStudent(student);
   preview(tab);
 }

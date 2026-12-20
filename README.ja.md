@@ -16,9 +16,20 @@ MomoStoryは、ゲームのキャラクターとチャットし、その続き�
 
 <p align="center"><a href="https://verystrongdeveloper.github.io/momoStory/?lang=ja">紹介サイト</a> · <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest">ダウンロード一覧・更新履歴</a></p>
 
+<p align="center">
+  <a href="https://verystrongdeveloper.github.io/momoStory/?lang=ja#demo"><img src="website/media/demo/ja-preview.jpg" alt="日本語デモ動画 · 30秒" width="740"></a>
+</p>
+
+<p align="center"><a href="https://verystrongdeveloper.github.io/momoStory/?lang=ja#demo"><strong>▶ 日本語デモ動画 · 30秒</strong></a> · <a href="https://verystrongdeveloper.github.io/momoStory/media/demo/ja.mp4">MP4</a></p>
+
+<details>
+<summary>アプリ画面を見る</summary>
+
 | モモトークで生徒と会話 | 会話の続きが絆ストーリーに |
 | :---: | :---: |
 | [![モモトークで生徒と会話](docs/screenshots/character-chat.png)](docs/screenshots/character-chat.png) | [![会話の続きが絆ストーリーに](docs/screenshots/bond-event.png)](docs/screenshots/bond-event.png) |
+
+</details>
 
 ## 初めての絆ストーリー
 

@@ -4,9 +4,10 @@ const languages = ['ko','en','ja','zh'];
 const copy = {
   preview:['기능 소개','Preview','機能紹介','功能介绍'],
   guide:['시작하기','Get started','始め方','开始使用'],
-  first:['모모톡에서 시작되는','From MomoTalk','モモトークから始まる','从 MomoTalk 开始'],
-  second:['우리만의 인연 스토리','to your own story','ふたりの絆ストーリー','专属你们的羁绊剧情'],
-  intro:['학생과 나눈 대화가 선택지와 연출이 있는 이야기로 이어져요.\n선생님만의 특별한 에피소드를 만들어 보세요.','Chat with a student, then play the next chapter as Sensei. Your conversations inspire scenes with music, expressions and choices.','生徒との会話が、選択肢や演出のある物語に。先生だけのエピソードを作ってみましょう。','将你和学生的聊天变成有选项、有演出的故事。以老师的视角体验专属于你们的篇章。'],
+  support:["현재는 블루 아카이브만 지원합니다","Currently supports Blue Archive only","現在はブルーアーカイブのみ対応","目前仅支持《蔚蓝档案》"],
+  first:["좋아하는 캐릭터와","Chat with a character,","推しとの会話から","与喜欢的角色聊天"],
+  second:["함께 만드는 이야기","play your story","始まる物語","让对话变成故事"],
+  intro:["대화 속 작은 약속이 선택지가 있는 이야기로 이어져요.\n다른 서브컬처 게임도 차근차근 추가할 예정이에요.","Turn a promise from your chat into a story with choices. We plan to bring characters from more games to MomoStory.","チャットで交わした約束が、選択肢のある物語に。今後はほかのゲームのキャラクターにも対応する予定です。","把聊天中的约定写成可以自己选择走向的故事。我们计划陆续加入更多二次元游戏的角色。"],
   win:['Windows 다운로드','Windows EXE','Windows 版','Windows 版'],
   apk:['Android 다운로드','Android APK','Android 版','Android 版'],
   key:['Gemini API 키가 필요해요','Requires a Gemini API key','Gemini API キーが必要です','需要 Gemini API 密钥'],
@@ -39,7 +40,7 @@ const copy = {
     [['無料で使えますか？','アプリは無料です。Gemini Helium の無料枠には上限があります。課金が有効なプロジェクトのキーでは料金が発生する場合があります。'],['対応言語は？','韓国語、英語、日本語、簡体字中国語です。変更は新しい会話とストーリーに適用されます。'],['会話や画像の保存先は？','端末に保存され、生成に必要な内容は Gemini に送信されます。過去の添付画像が再送される場合があります。画像を送ったルームの物語はアーカイブに公開できません。'],['動画にできますか？','ライブラリで台本を編集し、縦・横の MP4 に書き出せます。選択肢は自動で進みます。']],
     [['可以免费使用吗？','应用免费。Gemini Helium 的免费用量有限。使用已启用结算的项目密钥可能产生费用。'],['支持哪些语言？','支持韩语、英语、日语和简体中文。切换后仅影响新生成的聊天与故事。'],['聊天和图片保存在哪里？','保存在本机。生成所需内容会发送至 Gemini，之前的图片也可能再次发送。有图片发送记录的聊天室无法公开发布故事。'],['可以导出视频吗？','可以在故事库编辑剧本并导出横屏或竖屏 MP4 视频。视频中的选项会自动推进。']]
   ],
-  legal:['블루 아카이브 비공식 비영리 팬 프로젝트입니다. 넥슨 및 넥슨게임즈와 관련이 없으며, 원작과 관련 에셋의 권리는 각 권리자에게 있습니다.','An unofficial, non-commercial Blue Archive fan project. Unaffiliated with Nexon or Nexon Games. All original assets belong to their respective owners.','ブルーアーカイブの非公式・非営利ファンプロジェクトです。Nexon・Nexon Games とは関係ありません。原作の権利は各権利者に帰属します。','《蔚蓝档案》非官方非营利同人项目，与 Nexon 及 Nexon Games 无关。原作及相关素材归各权利人所有。']
+  legal:['MomoStory는 비공식 비영리 팬 프로젝트입니다. 넥슨 및 넥슨게임즈와 관련이 없으며, 원작과 관련 에셋의 권리는 각 권리자에게 있습니다.','An unofficial, non-commercial fan project. Unaffiliated with Nexon or Nexon Games. All original assets belong to their respective owners.','MomoStoryは非公式・非営利ファンプロジェクトです。Nexon・Nexon Games とは関係ありません。原作の権利は各権利者に帰属します。','MomoStory 是非官方非营利同人项目，与 Nexon 及 Nexon Games 无关。原作及相关素材归各权利人所有。']
 };
 let lang = 0, student = 0, tab = 0;
 const students = ids.map((id,i)=>{

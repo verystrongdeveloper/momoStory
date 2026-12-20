@@ -1,0 +1,95 @@
+const $ = selector => document.querySelector(selector);
+const ids = ['hoshino','hina','yuuka','mari','kikyou','koyuki','kei','fubuki'];
+const languages = ['ko','en','ja','zh'];
+const copy = {
+  preview:['기능 소개','Preview','機能紹介','功能介绍'],
+  guide:['시작하기','Get started','始め方','开始使用'],
+  first:['모모톡에서 시작되는','From MomoTalk','モモトークから始まる','从 MomoTalk 开始'],
+  second:['우리만의 인연 스토리','to your own story','ふたりの絆ストーリー','专属你们的羁绊剧情'],
+  intro:['학생과 나눈 대화가 선택지와 연출이 있는 이야기로 이어져요.\n선생님만의 특별한 에피소드를 만들어 보세요.','Chat with a student, then play the next chapter as Sensei. Your conversations inspire scenes with music, expressions and choices.','生徒との会話が、選択肢や演出のある物語に。先生だけのエピソードを作ってみましょう。','将你和学生的聊天变成有选项、有演出的故事。以老师的视角体验专属于你们的篇章。'],
+  win:['Windows 다운로드','Windows EXE','Windows 版','Windows 版'],
+  apk:['Android 다운로드','Android APK','Android 版','Android 版'],
+  key:['Gemini API 키가 필요해요','Requires a Gemini API key','Gemini API キーが必要です','需要 Gemini API 密钥'],
+  names:['호시노 히나 유우카 마리 키쿄 코유키 케이 후부키','Hoshino Hina Yuuka Mari Kikyou Koyuki Kei Fubuki','ホシノ ヒナ ユウカ マリー キキョウ コユキ ケイ フブキ','星野 日奈 优香 玛丽 桔梗 小雪 凯伊 吹雪'],
+  lines:[
+    ['으헤~ 선생, 오늘은 어디 갈까?','선생님, 오늘은 조금 쉬어도 돼?','선생님, 영수증은 챙기셨죠?','선생님, 잠깐 산책하실래요?','선생, 잠시 시간 좀 내줄래?','니하하! 선생님, 좋은 생각이 났어요!','선생님, 오늘은 뭘 배울까요?','선생님, 도넛 하나 먹을래?'],
+    ['Hehe~ Where to today, Sensei?','Can we take a break, Sensei?','You kept the receipts, right?','Care for a walk, Sensei?','Have a minute, Sensei?','Nihaha! I have an idea!','What shall we learn today?','Want a donut, Sensei?'],
+    ['うへ〜、先生、今日はどこ行く？','先生、少し休んでもいい？','先生、領収書はありますよね？','先生、お散歩しませんか？','先生、少し時間をくれる？','ニハハ！いいこと思いつきました！','先生、今日は何を学びますか？','先生、ドーナツ食べる？'],
+    ['诶嘿～老师，今天去哪儿？','老师，今天能稍微休息一下吗？','老师，收据都留着吧？','老师，要一起散步吗？','老师，有空吗？','啊哈哈！我有个好主意！','老师，今天学什么呢？','老师，来个甜甜圈吗？']
+  ],
+  story:['채팅 한 줄이 한 편의 이야기로','See what happens after the chat','会話の続きは、物語の中で','聊完之后，故事才刚开始'],
+  chat:['모모톡','MomoTalk','モモトーク','MomoTalk'],
+  event:['인연 스토리','Relationship story','絆ストーリー','羁绊剧情'],
+  captions:[
+    ['학생과 메시지를 한 번 주고받으면 언제든 인연 스토리를 시작할 수 있어요.','배경과 음악이 흐르는 장면에서 선생님의 대답을 고르세요. 같은 방에서 다음 이야기도 이어갈 수 있어요.'],
+    ['Exchange a message with a student to unlock story generation.','Choose your reply as Sensei. Keep chatting in the same room to continue the story.'],
+    ['生徒とメッセージを1往復すると絆ストーリーを作れます。','先生の返事を選びましょう。同じルームで次のエピソードも作れます。'],
+    ['和学生聊一个来回，就可以生成羁绊剧情。','选择老师的回答。回到同一个聊天室，还能继续下一集。']
+  ],
+  install:['앱 다운로드','Download the app','アプリを入手','下载应用'],
+  one:['Windows에서는 EXE를 실행하고 Android에서는 APK를 설치하세요.','Run the EXE on Windows or install the APK on Android.','Windows では EXE を実行し、Android では APK をインストールします。','在 Windows 运行 EXE，或在 Android 安装 APK。'],
+  api:['Gemini API 키 발급 ↗','Get a Gemini API key ↗','API キーを取得 ↗','获取 API 密钥 ↗'],
+  two:['Google AI Studio에서 키를 만들고 앱의 설정 → AI 및 대화에 저장하세요.','Create a key in Google AI Studio and save it in Settings → AI & conversations.','Google AI Studio でキーを作り、設定 → AIと会話で保存します。','在 Google AI Studio 创建密钥，并保存到设置 → AI与对话。'],
+  hello:['첫 대화 시작','Start chatting','会話を始める','开始聊天'],
+  three:['호시노에게 “다음 휴일에 수족관 갈까?”라고 물어보세요. 답장이 오면 인연 스토리를 눌러 보세요.','Ask Hoshino about a trip to the aquarium. Start a relationship story after she replies.','ホシノを水族館に誘ってみましょう。返信が届いたら絆ストーリーを始めましょう。','试着约星野去水族馆。收到回复后，点击羁绊剧情。'],
+  questions:['자주 묻는 질문','Frequently asked questions','よくある質問','常见问题'],
+  faq:[
+    [['무료로 사용할 수 있나요?','앱은 무료입니다. Gemini Helium 무료 한도를 이용하려면 결제가 연결되지 않은 프로젝트의 API 키를 사용하세요. 유료 프로젝트에는 요금이 발생할 수 있어요.'],['어떤 언어를 지원하나요?','한국어, 영어, 일본어, 중국어 간체를 지원해요. 언어를 바꾸면 새 대화와 스토리부터 적용돼요.'],['대화와 이미지는 어디에 저장되나요?','기기에 저장되며, 답변과 스토리 생성에 필요한 대화 내용은 Gemini에 전송돼요. 첨부 이미지는 후속 대화에서도 전송될 수 있어요. 이미지가 전송된 방의 스토리는 아카이브에 공개할 수 없어요.'],['내 이야기를 영상으로 저장할 수 있나요?','라이브러리에서 대본을 편집하고 가로 또는 세로 MP4로 내보낼 수 있어요. 영상에서는 선택지가 자동으로 진행돼요.']],
+    [['Is it free?','The app is free. Use a key from a project without billing for the Gemini Helium free tier. Usage limits apply. Paid projects may incur charges.'],['Which languages are available?','Korean, English, Japanese and Simplified Chinese. Changes apply to new messages and stories.'],['Where do my chats and images go?','Chats are stored on your device. Relevant content goes to Gemini for generation, including previous images in follow-up chats. Rooms with sent images cannot publish stories to the archive.'],['Can I save a video?','Edit your script in the library and export portrait or landscape MP4 videos. Choices advance automatically.']],
+    [['無料で使えますか？','アプリは無料です。Gemini Helium の無料枠には上限があります。課金が有効なプロジェクトのキーでは料金が発生する場合があります。'],['対応言語は？','韓国語、英語、日本語、簡体字中国語です。変更は新しい会話とストーリーに適用されます。'],['会話や画像の保存先は？','端末に保存され、生成に必要な内容は Gemini に送信されます。過去の添付画像が再送される場合があります。画像を送ったルームの物語はアーカイブに公開できません。'],['動画にできますか？','ライブラリで台本を編集し、縦・横の MP4 に書き出せます。選択肢は自動で進みます。']],
+    [['可以免费使用吗？','应用免费。Gemini Helium 的免费用量有限。使用已启用结算的项目密钥可能产生费用。'],['支持哪些语言？','支持韩语、英语、日语和简体中文。切换后仅影响新生成的聊天与故事。'],['聊天和图片保存在哪里？','保存在本机。生成所需内容会发送至 Gemini，之前的图片也可能再次发送。有图片发送记录的聊天室无法公开发布故事。'],['可以导出视频吗？','可以在故事库编辑剧本并导出横屏或竖屏 MP4 视频。视频中的选项会自动推进。']]
+  ],
+  legal:['블루 아카이브 비공식 비영리 팬 프로젝트입니다. 넥슨 및 넥슨게임즈와 관련이 없으며, 원작과 관련 에셋의 권리는 각 권리자에게 있습니다.','An unofficial, non-commercial Blue Archive fan project. Unaffiliated with Nexon or Nexon Games. All original assets belong to their respective owners.','ブルーアーカイブの非公式・非営利ファンプロジェクトです。Nexon・Nexon Games とは関係ありません。原作の権利は各権利者に帰属します。','《蔚蓝档案》非官方非营利同人项目，与 Nexon 及 Nexon Games 无关。原作及相关素材归各权利人所有。']
+};
+let lang = 0, student = 0, tab = 0;
+const students = ids.map((id,i)=>{
+  const button = document.createElement('button');
+  button.innerHTML = '<img alt="" src="media/'+id+'.png"><span></span>';
+  button.onclick = ()=>showStudent(i);
+  $('.picker').append(button);
+  return button;
+});
+function showStudent(i){
+  student=i;
+  const names=copy.names[lang].split(' ');
+  students.forEach((b,j)=>{
+    b.lastChild.textContent=names[j];
+    b.setAttribute('aria-pressed',String(i===j));
+  });
+  $('#student').src='media/'+ids[i]+'.webp';
+  $('#student').alt=$('#speaker').textContent=names[i];
+  $('#line').textContent=copy.lines[lang][i];
+}
+const tabs=[...document.querySelectorAll('.tabs button')];
+function preview(i){
+  tab=i;
+  tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+  $('figure img').src=$('figure a').href='media/'+(i?'bond-event':'character-chat')+'.webp';
+  $('figure img').alt=tabs[i].textContent;
+  $('figcaption').textContent=copy.captions[lang][i];
+}
+tabs.forEach((b,i)=>b.onclick=()=>preview(i));
+function localize(code){
+  lang=Math.max(0,languages.indexOf(code));
+  document.documentElement.lang=lang===3?'zh-Hans':languages[lang];
+  $('select').value=languages[lang];
+  document.title='MomoStory — '+copy.first[lang]+' '+copy.second[lang];
+  document.querySelectorAll('[data-t]').forEach(node=>node.innerText=copy[node.dataset.t][lang]);
+  $('#answers').replaceChildren(...copy.faq[lang].map(([q,a])=>{
+    const d=document.createElement('details');
+    d.innerHTML='<summary></summary><p></p>';
+    d.firstChild.textContent=q;
+    d.lastChild.textContent=a;
+    return d;
+  }));
+  showStudent(student);
+  preview(tab);
+}
+const url=new URL(location.href);
+localize(url.searchParams.get('lang')||'ko');
+$('select').onchange=e=>{
+  localize(e.target.value);
+  const current=new URL(location.href);
+  current.searchParams.set('lang',e.target.value);
+  history.replaceState(null,'',current);
+};

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MomoStory — 모모톡에서 시작되는 우리만의 인연 스토리</title>
+<meta name="description" content="블루 아카이브 학생 8명과 대화하고 선택지가 있는 인연 스토리를 만들어 보세요. Windows와 Android에서 즐기는 비공식 팬 프로젝트.">
+<meta property="og:title" content="MomoStory · 모모스토리">
+<meta property="og:description" content="모모톡에서 나눈 약속을 나만의 인연 스토리로. Windows · Android">
+<meta property="og:image" content="https://verystrongdeveloper.github.io/momoStory/media/bond-event.webp">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="media/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body id="top">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" d="M1 4l9-1.3V11H1zm10.5-1.5L23 1v10H11.5zM1 12.5h9V21l-9-1.3zm10.5 0H23V23l-11.5-1.7z"/></symbol>
+<symbol id="android" viewBox="0 0 24 24"><path fill="currentColor" d="M1 18a11 11 0 0122 0Z"/><path d="M7 9 4 4m13 5 3-5" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><circle cx="7" cy="14" r="1.1" fill="white"/><circle cx="17" cy="14" r="1.1" fill="white"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0a12 12 0 00-3.79 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016 0c2.29-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.33c0 .32.22.7.83.58A12 12 0 0012 0Z"/></symbol>
+<symbol id="spark" viewBox="0 0 40 48"><path fill="currentColor" d="M20 0Q22 22 40 24 22 26 20 48 18 26 0 24 18 22 20 0"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="mark.svg" width="42" height="40" alt="">MomoStory</a>
+<nav><a href="#preview" data-t="preview">기능 소개</a><a href="#start" data-t="guide">시작하기</a><a href="#faq">FAQ</a></nav>
+<div class="tools"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">简体中文</option></select></label>
+<a class="git" href="https://github.com/verystrongdeveloper/momoStory"><svg><use href="#github"/></svg>GitHub<span>★</span></a></div>
+</div></header>
+<main>
+<section class="hero">
+<div class="wrap scene">
+<div class="pitch">
+<div class="kicker"><i></i> BLUE ARCHIVE FAN PROJECT</div>
+<h1><span data-t="first">모모톡에서 시작되는</span><br><em data-t="second">우리만의 인연 스토리</em></h1>
+<p data-t="intro">학생과 나눈 대화가 선택지와 연출이 있는 이야기로 이어져요.<br>선생님만의 특별한 에피소드를 만들어 보세요.</p>
+<div class="downloads" id="download">
+<a class="win" href="https://github.com/verystrongdeveloper/momoStory/releases/latest/download/MomoStory.exe"><svg><use href="#windows"/></svg><span data-t="win">Windows 다운로드</span></a>
+<a class="apk" href="https://github.com/verystrongdeveloper/momoStory/releases/latest/download/MomoStory.apk"><svg><use href="#android"/></svg><span data-t="apk">Android 다운로드</span></a>
+</div>
+<a class="note" href="#start"><span data-t="key">Gemini API 키가 필요해요</span> <b>↗</b></a>
+</div>
+<div class="art">
+<svg class="s1"><use href="#spark"/></svg><svg class="s2"><use href="#spark"/></svg><svg class="s3"><use href="#spark"/></svg>
+<img id="student" src="media/hoshino.webp" alt="호시노" fetchpriority="high">
+<div class="bubble" aria-live="polite"><strong id="speaker">호시노</strong><span id="line">으헤~ 선생, 오늘은 어디 갈까?</span></div>
+</div></div>
+<div class="picker" role="group" aria-label="Students"></div>
+</section>
+<section id="preview" class="wrap content">
+<small>STORY PREVIEW</small><h2 data-t="story">채팅 한 줄이 한 편의 이야기로</h2>
+<div class="tabs"><button data-t="chat" aria-pressed="true">모모톡</button><button data-t="event" aria-pressed="false">인연 스토리</button></div>
+<figure><a href="media/character-chat.webp"><img src="media/character-chat.webp" width="1600" height="816" alt="MomoTalk" loading="lazy"></a><figcaption></figcaption></figure>
+</section>
+<section id="start"><div class="wrap content"><small>GET STARTED</small><h2 data-t="guide">시작하기</h2>
+<ol><li><a href="#download" data-t="install">앱 다운로드</a><p data-t="one"></p></li>
+<li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" data-t="api">Gemini API 키 발급 ↗</a><p data-t="two"></p></li>
+<li><strong data-t="hello"></strong><p data-t="three"></p></li></ol></div></section>
+<section id="faq" class="wrap content"><small>FAQ</small><h2 data-t="questions">자주 묻는 질문</h2>
+<div id="answers"></div></section>
+</main>
+<footer><a class="brand" href="#top"><img src="mark.svg" alt="" width="36" height="34">MomoStory</a>
+<p data-t="legal"></p><a class="git" href="https://github.com/verystrongdeveloper/momoStory"><svg><use href="#github"/></svg>Star on GitHub <span>★</span></a></footer>
+</body></html>

@@ -88,3 +88,11 @@ html[lang=ja] h1,html[lang=zh] h1{font-size:clamp(32px,3.6vw,54px)}
 .kicker{letter-spacing:0;font-size:15px}
 .pitch p{max-width:min(96%,520px);text-wrap:pretty}
 @media(max-width:820px){.kicker{font-size:13px}.pitch p{max-width:450px}}
+
+.showcase{display:grid;grid-template-columns: minmax(240px,310px) minmax(0,1fr);align-items:center;gap:5%;max-width:1100px;margin:42px auto 0}
+#demo{scroll-margin-top:24px}
+#demo h3{font-size:18px;margin:0 0 15px}
+#demo video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:20px;background:#172339;box-shadow:0 12px 40px #42597824}
+.mp4{display:inline-block;margin-top:14px;font-weight:700;color:#b93863}
+.note.watch{margin-right:10px;color:#b93863;font-weight:750}
+@media(max-width:820px){.showcase{display:flex;flex-direction:column;gap:40px;margin-top:24px}#demo{width:min(100%,320px,39vh)}.screens{width:100%}}

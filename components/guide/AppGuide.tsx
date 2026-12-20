@@ -66,7 +66,9 @@ function tutorialSteps(language: AppLanguage, aiStudioLabel: string): Step[] {
 export default function AppGuide({
   manual,
   onManualClose,
+  demo,
 }: {
+  demo?: { label: string; open: () => void };
   manual: GuideMode | null;
   onManualClose: () => void;
 }) {
@@ -144,6 +146,14 @@ export default function AppGuide({
         ) : (
           <ScrollView key={current.id} style={styles.scroll} contentContainerStyle={styles.scrollContent}>
             <Text style={styles.section}>{current.title}</Text>
+            {step === 0 && demo && (
+              <TouchableOpacity accessibilityRole="button" style={styles.linkBtn} onPress={() => {
+                finishTutorial();
+                demo.open();
+              }}>
+                <Text style={styles.linkText}>{demo.label}</Text>
+              </TouchableOpacity>
+            )}
             {current.body}
           </ScrollView>
         )}

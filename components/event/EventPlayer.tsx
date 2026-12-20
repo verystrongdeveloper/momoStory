@@ -26,6 +26,7 @@ import { EVENT_TIMING } from '@/utils/eventPresentation';
 interface Props {
   script: string;
   onComplete?: () => void;
+  onExit?: (completed: boolean) => void;
 }
 
 interface Expression {
@@ -47,7 +48,7 @@ const isEndingCaption = (lines: EventLine[], index: number) => {
   return current?.type === 'narration' && next?.type === 'command' && next.commandType === 'endEvent';
 };
 
-const EventPlayer: React.FC<Props> = ({ script, onComplete }) => {
+const EventPlayer: React.FC<Props> = ({ script, onComplete, onExit }) => {
   const { t } = useI18n();
   const router = useRouter();
   const lines = useEventParser(script);
@@ -98,8 +99,11 @@ const EventPlayer: React.FC<Props> = ({ script, onComplete }) => {
 
   const completed = useRef(false);
   const goHome = () => {
-    if (!completed.current) { completed.current = true; onComplete?.(); }
-    router.replace('/');
+    if (completed.current) return;
+    completed.current = true;
+    onComplete?.();
+    if (onExit) onExit(true);
+    else router.replace('/');
   };
 
   useEffect(() => {
@@ -363,7 +367,7 @@ const EventPlayer: React.FC<Props> = ({ script, onComplete }) => {
             onChange={setVolume}
             onToggleMute={() => setMuted(!muted)}
             onClose={() => setMenuOpen(false)}
-            onExit={() => router.replace('/')}
+            onExit={() => onExit ? onExit(false) : router.replace('/')}
           />
         )}
       </View>

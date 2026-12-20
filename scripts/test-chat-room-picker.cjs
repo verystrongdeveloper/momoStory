@@ -11,6 +11,7 @@ const characters = ['Hoshino', 'Hina'].map(name => ({ name, displayName: { en: n
 const rn = Object.fromEntries(['ActivityIndicator', 'Modal', 'ScrollView', 'Text', 'TouchableOpacity', 'View'].map(name => [name, name]));
 rn.StyleSheet = { create: value => value };
 const mocks = {
+  '@/components/guide/StoryDemo': 'StoryDemo', '@/components/guide/demoContent': { demos: { en: { launch: 'demo' } } },
   react: React, 'react-native': rn, '@expo/vector-icons': { Ionicons: 'Ionicons' },
   './GreetModeToggle': 'GreetModeToggle', './StoryHeader': 'StoryHeader', './StorySidebar': 'StorySidebar', './SettingsPanel': 'SettingsPanel',
   '@/components/chat/ChatEntry': 'ChatEntry', '@/components/chat/CharacterChat': 'CharacterChat', '@/components/chat/StoryLibraryList': 'StoryLibraryList', '@/components/chat/ConversationRoom': 'ConversationRoom',
@@ -34,6 +35,10 @@ new Function('require', 'module', 'exports', code)(id => {
     await React.act(async () => { tree = Renderer.create(React.createElement(mod.exports.default)); });
     const profile = () => tree.root.findAllByType('ChatEntry')[0];
     const option = label => tree.root.findAllByType('TouchableOpacity').find(node => node.findAllByType('Text').some(text => text.props.children === label));
+    assert.equal(option('demo'), undefined, 'the home list must not show the demo button');
+    await React.act(async () => tree.root.findByType('AppGuide').props.demo.open());
+    assert.equal(tree.root.findAllByType('CharacterChat').length, 0);
+    await React.act(async () => tree.root.findByType('StoryDemo').props.onClose());
     await React.act(async () => profile().props.onSelect());
     assert.equal(tree.root.findAllByType('CharacterChat').length, 0, 'selecting a profile first asks for a room');
     await React.act(async () => option('cancel').props.onPress());

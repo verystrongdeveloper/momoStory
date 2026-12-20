@@ -76,12 +76,14 @@ const button = (tree, label) => tree.root.findAllByType('TouchableOpacity').find
 const onManualClose = () => { closed++; };
 (async () => {
   let tree;
+  const demo = { label: 'Try demo', open() {} };
   for (language of ['ko', 'en', 'ja', 'zh']) {
-    await React.act(async () => { tree = Renderer.create(React.createElement(Guide, { manual: 'tutorial', onManualClose })); });
+    await React.act(async () => { tree = Renderer.create(React.createElement(Guide, { manual: 'tutorial', onManualClose, demo })); });
     const pages = content.getTutorialContent(language);
     for (let index = 0; index < pages.length; index++) {
       const texts = tree.root.findAllByType('Text').map(node => textOf(node.props.children));
       assert.ok(texts.includes(pages[index].title));
+      assert.equal(Boolean(button(tree, demo.label)), index === 0);
       assert.ok(texts.includes(`${index + 1} / ${pages.length}`));
       assert.ok(texts.some(text => text.includes(pages[index].paragraphs[0])));
       if (index === 0) assert.equal(button(tree, 'previous'), undefined);
@@ -97,7 +99,8 @@ const onManualClose = () => { closed++; };
   assert.equal(tree.toJSON(), null, 'updated tutorial must not force existing users through it again');
   await React.act(async () => tree.unmount());
   flags = { termsAccepted: true, tutorialSeen: false };
-  await React.act(async () => { tree = Renderer.create(React.createElement(Guide, { manual: null, onManualClose })); });
+  await React.act(async () => { tree = Renderer.create(React.createElement(Guide, { manual: null, onManualClose, demo })); });
+  assert.ok(button(tree, demo.label));
   assert.ok(button(tree, 'next'));
   await React.act(async () => button(tree, 'skip').props.onPress());
   assert.equal(flags.tutorialSeen, true); assert.equal(tree.toJSON(), null);

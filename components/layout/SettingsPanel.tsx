@@ -101,12 +101,14 @@ function VolumeControl({
 export default function SettingsPanel({
   onOpenTutorial,
   onOpenTerms,
+  initialSection = null,
 }: {
+  initialSection?: SettingsSection | null;
   onOpenTutorial: () => void;
   onOpenTerms: () => void;
 }) {
   const { language, t } = useI18n();
-  const [section, setSection] = useState<SettingsSection | null>(null);
+  const [section, setSection] = useState<SettingsSection | null>(initialSection);
   const activeSection = SETTINGS_SECTIONS.find(item => item.id === section);
   const openSection = (next: SettingsSection | null) => {
     Keyboard.dismiss();

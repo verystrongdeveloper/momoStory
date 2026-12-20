@@ -24,6 +24,22 @@ assert.ok(resources.공통.expression.includes('Headpat.png'));
 assert.ok(!resources.공통.expression.includes('Headpat.webp'));
 assert.ok(resources.공통.sound.includes('SE_Crow_04.wav'));
 const parse = loadTs('utils/parseEventScript.ts', () => { throw new Error('Unexpected dependency'); }).default;
+const demo = loadTs('components/guide/demoContent.ts', () => { throw new Error('Demo scripts must be self-contained'); });
+for (const language of ['ko', 'en', 'ja', 'zh']) {
+  const name = require('../shared/prompts/speakerNames').localizedCharacterName('호시노', language);
+  const scripts = Object.keys(demo.demos[language].episodes).map(path => demo.demoScript(language, name, path));
+  assert.ok(new Set(scripts).size >= 2, 'chat replies lead to distinct demo stories');
+  for (const script of scripts) {
+    const lines = parse(script);
+    assert.ok(lines.some(line => line.type === 'selection' && line.options.length >= 2));
+    assert.equal(lines.at(-1).commandType, 'endEvent');
+    for (const line of lines) {
+      if (line.bg) assert.ok(maps.bgMap[line.bg]);
+      if (line.emotion) assert.ok(maps.emotionMap[line.emotion]);
+      if (line.music) assert.ok(maps.musicMap[line.music]);
+    }
+  }
+}
 for (const name of Object.keys(personas)) {
   const prompt = buildEventPromptPro(name, [{ user: '안녕', ai: '왔어?' }], [{ name, emotions: resources[name].emotions }], '최근 대화에서 이어진 일상');
   assert.ok(prompt.includes(personas[name]), 'story generation must receive the shared character persona');

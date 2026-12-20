@@ -11,6 +11,8 @@ import ConversationRoom from '@/components/chat/ConversationRoom';
 import SettingsPanel from './SettingsPanel';
 import CommunityPanel from '@/components/community/CommunityPanel';
 import AppGuide, { GuideMode } from '@/components/guide/AppGuide';
+import StoryDemo from '@/components/guide/StoryDemo';
+import { demos } from '@/components/guide/demoContent';
 import { CHARACTERS, Character, displayCharacterName } from '@/constants/characters';
 import type { SavedStory } from '@/store/storyLibrary';
 import { useLayout } from '@/hooks/useLayout';
@@ -30,6 +32,9 @@ const StoryContainer: React.FC = () => {
   const [savedStory, setSavedStory] = useState<SavedStory | null>(null);
   const [globalLoading, setGlobalLoading] = useState(false);
   const [guide, setGuide] = useState<GuideMode | null>(null);
+  const [demoOpen, setDemoOpen] = useState(false);
+  const [demoSetupId, setDemoSetupId] = useState(0);
+  const demo = { label: demos[language].launch, open: () => setDemoOpen(true) };
   const [chatRefresh, setChatRefresh] = useState<ChatRefreshAction | null>(null);
 
   const hasDetail = selectedCharacter !== null;
@@ -58,6 +63,7 @@ const StoryContainer: React.FC = () => {
         if (isCompact) closeDetail();
       }}
       onOpenSettings={() => {
+        if (listPanel !== 'settings') setDemoSetupId(0);
         setSavedStory(null);
         setListPanel('settings');
         if (isCompact) closeDetail();
@@ -75,7 +81,7 @@ const StoryContainer: React.FC = () => {
   const communityOpen = listPanel === 'community';
   const fullPane = libraryOpen || settingsOpen || communityOpen;
   const fullPaneView = communityOpen ? <CommunityPanel /> : settingsOpen ? (
-    <SettingsPanel onOpenTutorial={() => setGuide('tutorial')} onOpenTerms={() => setGuide('terms')} />
+    <SettingsPanel key={demoSetupId} initialSection={demoSetupId ? 'ai' : null} onOpenTutorial={() => setGuide('tutorial')} onOpenTerms={() => setGuide('terms')} />
   ) : savedStory ? (
     <ConversationRoom key={savedStory.id} story={savedStory} setGlobalLoading={setGlobalLoading} />
   ) : (
@@ -152,7 +158,13 @@ const StoryContainer: React.FC = () => {
         </View>
       )}
 
-      <AppGuide manual={guide} onManualClose={() => setGuide(null)} />
+      <AppGuide manual={guide} onManualClose={() => setGuide(null)} demo={demo} />
+      {demoOpen && <StoryDemo onClose={() => setDemoOpen(false)} onSetup={() => {
+        setDemoOpen(false);
+        setDemoSetupId(id => id + 1);
+        setListPanel('settings');
+        closeDetail();
+      }} />}
 
       {pendingCharacter && <Modal transparent visible animationType="fade" onRequestClose={() => setPendingCharacter(null)}>
         <View style={styles.roomOverlay}>

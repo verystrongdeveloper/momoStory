@@ -1,12 +1,10 @@
 // src/services/geminiService.js
-const { modelOrder, rememberModel, canFallback, normalizeModel } = require('../../../shared/geminiModels');
+const { GEMINI_MODEL } = require('../../../shared/geminiModels');
 const crypto = require('crypto');
 const { GoogleGenerativeAI } = require('@google/generative-ai');
 const { prompts } = require('../config/prompts');
 const { normalizeGenerationLanguage, withGenerationLanguage } = require('../../../shared/prompts/generationLanguage');
 
-// Automatic discovery is shared with the installed app.
-const GEMINI_MODEL = 'auto';
 
 const clients = new Map();
 const sessions = new Map();
@@ -37,22 +35,22 @@ function clientFor(apiKey) {
   return { id, genAI: clients.get(id) };
 }
 
-async function openChat(character, modelName, sessionKey, systemInstruction, apiKey, language, room) {
+async function openChat(character, sessionKey, systemInstruction, apiKey, language, room) {
   const { id, genAI } = clientFor(apiKey);
   const cacheKey = [id, character, room, sessionKey].join(':');
   const instruction = withGenerationLanguage(systemInstruction || prompts[character] || `${character}처럼 말해.`, language, sessionKey === 'event' ? 'event' : sessionKey === 'select' ? 'select' : 'chat');
   const existing = sessions.get(cacheKey);
-  if (existing && !existing.failed && existing.instruction === instruction && existing.modelName === modelName) return existing;
+  if (existing && !existing.failed && existing.instruction === instruction) return existing;
   // Recreate from confirmed history: failed SDK sends can poison getHistory().
   const history = existing?.history || [];
   const model = genAI.getGenerativeModel({
-    model: modelName,
+    model: GEMINI_MODEL,
     systemInstruction: instruction,
   });
   // The SDK mutates its history array; confirmed history must remain independent
   // so a canceled send cannot leak an unconfirmed turn into a later request.
   const chat = model.startChat({ history: structuredClone(history) });
-  const session = { chat, history, instruction, modelName, failed: false };
+  const session = { chat, history, instruction, failed: false };
   sessions.set(cacheKey, session);
   return session;
 }
@@ -60,56 +58,29 @@ async function openChat(character, modelName, sessionKey, systemInstruction, api
 function checkCanceled(signal) {
   if (signal?.aborted) throw Object.assign(new Error('REQUEST_CANCELED'), { name: 'AbortError' });
 }
-async function sendWithFallback(character, sessionKey, message, systemInstruction, apiKey, language, room, selection = 'auto', signal) {
+async function sendGeminiMessage(character, sessionKey, message, systemInstruction, apiKey, language, room, signal) {
   checkCanceled(signal);
-  selection = normalizeModel(selection);
-  const order = await modelOrder(apiKey, selection);
-  checkCanceled(signal);
-  const attempted = new Set(); let refreshed = false;
-  let lastError;
-
-  for (const modelName of order) {
+  const session = await openChat(character, sessionKey, systemInstruction, apiKey, language, room);
+  try {
     checkCanceled(signal);
-    if (attempted.has(modelName)) continue;
-    attempted.add(modelName);
-    try {
-      const session = await openChat(character, modelName, sessionKey, systemInstruction, apiKey, language, room);
-      let result;
-      try {
-        checkCanceled(signal);
-        result = await session.chat.sendMessage(message, signal ? { signal } : undefined);
-        checkCanceled(signal);
-        const history = await session.chat.getHistory();
-        checkCanceled(signal);
-        session.history = structuredClone(history);
-      } catch (error) { session.failed = true; throw error; }
-      if (selection === 'auto') rememberModel(apiKey, modelName);
-      return result;
-    } catch (err) {
-      checkCanceled(signal);
-      lastError = err;
-      if (selection !== 'auto' || !canFallback(err?.status)) throw err;
-      if (!refreshed && (err.status === 404 || err.status === 410)) {
-        refreshed = true;
-        order.push(...(await modelOrder(apiKey, 'auto', true)).filter(model => !attempted.has(model)));
-      }
-    }
+    const result = await session.chat.sendMessage(message, signal ? { signal } : undefined);
+    checkCanceled(signal);
+    const history = await session.chat.getHistory();
+    checkCanceled(signal);
+    session.history = structuredClone(history);
+    return result;
+  } catch (error) {
+    session.failed = true;
+    checkCanceled(signal);
+    throw error;
   }
-
-  throw lastError || new Error('사용 가능한 Gemini 텍스트 모델이 없습니다.');
 }
 
-/**
- * @param {string} character 캐릭터 이름
- * @param {string} [_modelName] 호환용. 실제 모델은 selection 설정을 따른다.
- * @param {string} [sessionKey] 같은 캐릭터라도 세션을 나눌 때 사용
- * @param {string} [systemInstruction] 있으면 캐릭터 기본 프롬프트 대신 사용
- */
-async function getChat(character, _modelName = GEMINI_MODEL, sessionKey = '', systemInstruction, apiKey, language = 'ko', room = 'bond', selection = 'auto') {
+async function getChat(character, sessionKey = '', systemInstruction, apiKey, language = 'ko', room = 'bond') {
   const selectedLanguage = normalizeGenerationLanguage(language);
   return {
     sendMessage(message, options) {
-      return sendWithFallback(character, sessionKey, message, systemInstruction, apiKey, selectedLanguage, room, selection, options?.signal);
+      return sendGeminiMessage(character, sessionKey, message, systemInstruction, apiKey, selectedLanguage, room, options?.signal);
     },
   };
 }

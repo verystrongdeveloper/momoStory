@@ -16,7 +16,6 @@ function load(file, mocks = {}, globals = {}) {
     id => Object.hasOwn(mocks, id) ? mocks[id] : id === '../senseiMode' ? { getSenseiMode: () => 'mild' } : localRequire(id), module, module.exports, ...Object.values(globals));
   return module.exports;
 }
-const modelPolicy = { ...require('../shared/geminiModels'), normalizeModel: value => typeof value === 'string' && value.startsWith('gemini-test-') ? value : 'auto', modelOrder: async (_key, selection = 'auto') => selection === 'auto' ? ['gemini-test-flash', 'gemini-test-flash-lite'] : [selection], rememberModel() {} };
 const { normalizeGenerationLanguage, withGenerationLanguage } = require('../shared/prompts/generationLanguage');
 const languages = { ko: 'Korean', en: 'English', ja: 'Japanese', zh: 'Simplified Chinese' };
 const names = { ko: '호시노', en: 'Hoshino', ja: 'ホシノ', zh: '星野' };
@@ -24,8 +23,8 @@ const content = { ko: '안녕', en: 'Hello', ja: 'こんにちは', zh: '你好'
 function output(instruction) {
   const code = Object.keys(languages).find(code => instruction.includes(`OUTPUT LANGUAGE: ${languages[code]}.`));
   assert.ok(code, 'Every request needs an explicit output language');
-  if (instruction.includes('Write direction and reason')) return JSON.stringify({ characters: [], direction: content[code] });
-  if (instruction.includes('Write the story title')) return `타이틀 : ${content[code]}\n호시노 : ${content[code]} [emotion : hoshino_smile.png]\nselection : (1)"${content[code]}"\nendEvent`;
+  if (instruction.includes('너는 스토리 기획자다')) return JSON.stringify({ characters: [], direction: content[code] });
+  if (instruction.includes('스토리 스크립트 작성기다')) return `타이틀 : ${content[code]}\n호시노 : ${content[code]} [emotion : hoshino_smile.png]\nselection : (1)"${content[code]}"\nendEvent`;
   return content[code];
 }
 (async () => {
@@ -73,19 +72,28 @@ function output(instruction) {
       const prompt = withGenerationLanguage('persona remains', code, mode);
       assert.ok(prompt.startsWith('persona remains'));
       assert.ok(prompt.includes(`OUTPUT LANGUAGE: ${name}.`));
+      if (code === 'ko') {
+        assert.doesNotMatch(prompt, /=>|Affiliations:/);
+        assert.equal(withGenerationLanguage('persona remains', 'invalid', mode), prompt);
+        if (mode === 'chat') assert.ok(prompt.length < 200);
+        if (mode === 'select') assert.match(prompt, /JSON.*direction.*reason/);
+        if (mode === 'event') assert.match(prompt, /타이틀 : .*speaker/);
+      } else {
+        assert.ok(prompt.includes('Affiliations:'));
+        assert.ok(prompt.includes(`호시노 => ${names[code]}`));
+      }
       if (mode === 'event') assert.ok(prompt.includes('타이틀, narration, selection, deleteEmotion, deleteAll, waitSecond, endEvent'));
     }
   }
   let selected = 'ko';
   const requests = [];
-  const rest = load('services/geminiClient/rest.ts', { './errors': { throwIfOffline() {} }, '../geminiModel': { getGeminiModel: () => 'auto' }, '../../shared/geminiModels': modelPolicy }, {
+  const rest = load('services/geminiClient/rest.ts', { './errors': { throwIfOffline() {} } }, {
     fetch: async (_url, options) => {
       const body = JSON.parse(options.body); requests.push(body);
       return { ok: true, text: async () => JSON.stringify({ candidates: [{ content: { parts: [{ text: output(body.systemInstruction.parts[0].text) }] } }] }) };
     },
   });
   const direct = load('services/geminiClient/directClient.ts', {
-    '../geminiModel': { getGeminiModel: () => 'auto' },
     '@/services/geminiKey': { getGeminiKey: () => 'test-only-key' },
     '@/services/appLanguage': { getAppLanguage: () => selected }, './rest': rest,
   }).directClient;
@@ -103,26 +111,26 @@ function output(instruction) {
   }
   assert.ok(requests[6].contents.length > 1, 'Language change retains direct conversation history');
   await direct.chat('히나', 'keep other character');
-  await rest.sendWithFallback('호시노', '', 'keep other key', undefined, 'other-key', 'en');
+  await rest.sendGeminiMessage('호시노', '', 'keep other key', undefined, 'other-key', 'en');
   await direct.reset('호시노');
   await assert.rejects(direct.createEvent('호시노'), /dialogHistory/);
   assert.equal((await direct.chat('호시노', 'fresh start')).eventReady, true);
   assert.equal(requests.at(-1).contents.length, 1, 'direct reset clears model history');
   await direct.chat('히나', 'continue other character');
   assert.equal(requests.at(-1).contents.length, 3, 'other characters keep their model history');
-  await rest.sendWithFallback('호시노', '', 'continue other key', undefined, 'other-key', 'en');
+  await rest.sendGeminiMessage('호시노', '', 'continue other key', undefined, 'other-key', 'en');
   assert.equal(requests.at(-1).contents.length, 3, 'other API keys keep their model history');
   let attempt = 0;
   const fallbackRequests = [];
-  const retryRest = load('services/geminiClient/rest.ts', { './errors': { throwIfOffline() {} }, '../geminiModel': { getGeminiModel: () => 'auto' }, '../../shared/geminiModels': modelPolicy }, {
+  const retryRest = load('services/geminiClient/rest.ts', { './errors': { throwIfOffline() {} } }, {
     fetch: async (_url, options) => {
       const body = JSON.parse(options.body); fallbackRequests.push(body);
       if (attempt++ === 0) return { ok: false, status: 503, text: async () => '{"error":{"message":"busy"}}' };
       return { ok: true, text: async () => JSON.stringify({ candidates: [{ content: { parts: [{ text: output(body.systemInstruction.parts[0].text) }] } }] }) };
     },
   });
-  assert.equal(await retryRest.sendWithFallback('호시노', '', 'hello', undefined, 'test-only-key', 'ja'), content.ja);
-  assert.equal(fallbackRequests.length, 2);
+  await assert.rejects(retryRest.sendGeminiMessage('호시노', '', 'hello', undefined, 'test-only-key', 'ja'), /busy/);
+  assert.equal(fallbackRequests.length, 1);
   assert.ok(fallbackRequests.every(request => request.systemInstruction.parts[0].text.includes('OUTPUT LANGUAGE: Japanese.')));
   await direct.trigger('room-test', 'chat');
   for (let i = 0; i < 5; i++) assert.equal((await direct.chat('room-test', `general ${i}`, 'chat')).eventReady, false);
@@ -136,10 +144,9 @@ function output(instruction) {
   const snapshots = [];
   selected = 'en';
   const snapshot = load('services/geminiClient/directClient.ts', {
-    '../geminiModel': { getGeminiModel: () => 'auto' },
     '@/services/geminiKey': { getGeminiKey: () => 'snapshot-key' },
     '@/services/appLanguage': { getAppLanguage: () => selected },
-    './rest': { ...rest, sendWithFallback: async (_char, session, _message, _system, _key, language) => {
+    './rest': { ...rest, sendGeminiMessage: async (_char, session, _message, _system, _key, language) => {
       snapshots.push(language);
       if (session === 'select') { selected = 'ja'; return '{"characters":[],"direction":"continue"}'; }
       return session === 'event' ? '타이틀 : Hello\n호시노 : Hello\nendEvent' : 'Hello';
@@ -150,7 +157,6 @@ function output(instruction) {
 
   const transportCalls = [];
   const transport = load('services/geminiClient/expressTransport.ts', {
-    '../geminiModel': { getGeminiModel: () => 'auto' },
     '@/services/geminiKey': { getGeminiKey: () => 'test-only-key' },
     '@/services/appLanguage': { getAppLanguage: () => selected }, './errors': { throwIfOffline() {} },
   }, { fetch: async (_url, options) => { transportCalls.push(JSON.parse(options.body)); return { ok: true, json: async () => ({}) }; } }).expressTransport;
@@ -166,7 +172,7 @@ function output(instruction) {
   const models = [], sdkRequests = [], sdkMessages = [];
   class FakeSDK {
     getGenerativeModel(options) {
-      assert.equal(options.model, 'gemini-test-pro', 'Express greeting, chat, selection and script honor the selected model');
+      assert.equal(options.model, 'gemini-helium', 'Express ignores client model overrides');
       return { startChat({ history }) {
         models.push({ instruction: options.systemInstruction, history: [...history] });
         const log = [...history];
@@ -182,7 +188,7 @@ function output(instruction) {
       } };
     }
   }
-  const service = load('server/src/services/geminiService.js', { '@google/generative-ai': { GoogleGenerativeAI: FakeSDK }, '../../../shared/geminiModels': modelPolicy });
+  const service = load('server/src/services/geminiService.js', { '@google/generative-ai': { GoogleGenerativeAI: FakeSDK } });
   const chat = load('server/src/controllers/chatController.js', { '../services/geminiService': service });
   const controllerMocks = { '../services/geminiService': service, './chatController': chat };
   const trigger = load('server/src/controllers/triggerController.js', controllerMocks);

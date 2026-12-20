@@ -4,12 +4,10 @@ import type { AppLanguage } from '@/storage/types';
 import { communityTranslations } from './community';
 import { scriptEditorTranslations } from './scriptEditor';
 import { appUpdateTranslations } from './appUpdate';
-import { geminiModelTranslations } from './geminiModel';
 import { senseiModeTranslations } from './senseiMode';
 import { notificationTranslations } from './notifications';
 import { screenOrientationTranslations } from './screenOrientation';
 import { settingsTranslations } from './settings';
-import { aiProviderTranslations } from './aiProvider';
 
 import { chatImageTranslations } from './chatImages';
 
@@ -17,7 +15,6 @@ type Dictionary = Record<string, string>;
 
 const translations: Record<AppLanguage, Dictionary> = {
   ko: {
-    ...aiProviderTranslations.ko,
     ...chatImageTranslations.ko,
     cancelMessage: '응답 취소',
     ...notificationTranslations.ko,
@@ -26,7 +23,7 @@ const translations: Record<AppLanguage, Dictionary> = {
     deleteRoomQuestion: "이 채팅방의 대화와 모든 스토리를 삭제할까요?",
     roomBusy: "응답이나 스토리 생성이 끝난 뒤 수정해 주세요.",
     editRoom: "채팅방 수정", roomTitle: "채팅방 제목", roomTitleRequired: "채팅방 제목을 입력해 주세요.", roomStoryCount: "스토리 {count}개", roomContinueHint: "이 방의 대화와 스토리를 이어갑니다. 원하는 때 새 스토리를 생성하세요.", roomEditHint: "채팅 사이의 인연 스토리 버튼을 누르면 해당 대본을 수정할 수 있습니다. 방 제목과 대화도 수정할 수 있으며, 수정 내용은 이후 대화와 스토리 생성에 반영됩니다.", newConversation: "{name}와의 대화",
-    ...geminiModelTranslations.ko,
+    geminiUsage: 'Gemini Helium · 무료로 이용하려면 결제가 연결되지 않은 프로젝트의 키를 사용하세요. 무료 사용량에는 한도가 있습니다.',
     ...senseiModeTranslations.ko,
     paginationPrevious: '이전 페이지', paginationNext: '다음 페이지', paginationPage: '{page}페이지',
     videoQueueAdd: '추출 대기열에 추가', videoQueueHint: '현재 작업이 끝나면 예약한 순서대로 추출합니다. 앱을 실행 상태로 유지해 주세요.', videoQueueList: '추출 목록 · 대기 {count}개', videoQueueTitle: '영상 추출 목록', videoQueueWaiting: '대기 중', videoQueueDone: '저장 완료', videoQueueSummary: '{total}개 중 {done}개 완료', videoQueueCancel: '{name} 추출 취소',
@@ -68,7 +65,6 @@ const translations: Record<AppLanguage, Dictionary> = {
     termsTitle: '이용 약관', tutorialTitle: '사용 방법', agreeTerms: '위 내용을 확인했고, 이에 동의합니다.', agreeStart: '동의하고 시작', skip: '건너뛰기', previous: '이전', start: '시작하기', next: '다음', openAiStudio: 'Google AI Studio 열기',
   },
   en: {
-    ...aiProviderTranslations.en,
     ...chatImageTranslations.en,
     cancelMessage: 'Cancel reply',
     ...notificationTranslations.en,
@@ -77,7 +73,7 @@ const translations: Record<AppLanguage, Dictionary> = {
     deleteRoomQuestion: "Delete this room, its chat and all episodes?",
     roomBusy: "Wait for the reply or story generation to finish before editing.",
     editRoom: "Edit room", roomTitle: "Room title", roomTitleRequired: "Enter a room title.", roomStoryCount: "{count} stories", roomContinueHint: "Continue this room’s conversation and stories. Generate a new story whenever you want.", roomEditHint: "Story buttons appear between chat messages. Select one to edit that script. Room title and chat edits are used in future conversations and story generation.", newConversation: "Chat with {name}",
-    ...geminiModelTranslations.en,
+    geminiUsage: 'Gemini Helium · Use a key from a project without billing for free access. Free usage limits apply.',
     ...senseiModeTranslations.en,
     paginationPrevious: 'Previous page', paginationNext: 'Next page', paginationPage: 'Page {page}',
     videoQueueAdd: 'Add to export queue', videoQueueHint: 'Exports run one at a time in the order added. Keep the app open.', videoQueueList: 'Export list · {count} waiting', videoQueueTitle: 'Video export queue', videoQueueWaiting: 'Waiting', videoQueueDone: 'Saved', videoQueueSummary: '{done} of {total} complete', videoQueueCancel: 'Cancel export: {name}',
@@ -119,7 +115,6 @@ const translations: Record<AppLanguage, Dictionary> = {
     termsTitle: 'Terms of use', tutorialTitle: 'How to use', agreeTerms: 'I have read and agree to the above.', agreeStart: 'Agree and start', skip: 'Skip', previous: 'Previous', start: 'Start', next: 'Next', openAiStudio: 'Open Google AI Studio',
   },
   ja: {
-    ...aiProviderTranslations.ja,
     ...chatImageTranslations.ja,
     cancelMessage: '返信をキャンセル',
     ...notificationTranslations.ja,
@@ -128,7 +123,7 @@ const translations: Record<AppLanguage, Dictionary> = {
     deleteRoomQuestion: "このルームの会話とすべての話を削除しますか？",
     roomBusy: "返答やストーリー生成の完了後に編集してください。",
     editRoom: "ルームを編集", roomTitle: "ルーム名", roomTitleRequired: "ルーム名を入力してください。", roomStoryCount: "ストーリー{count}件", roomContinueHint: "このルームの会話とストーリーを続けます。好きな時に新しいストーリーを生成できます。", roomEditHint: "会話の間に絆ストーリーボタンを表示します。選ぶとその台本を編集できます。ルーム名と会話の編集も以降の会話と生成に反映されます。", newConversation: "{name}との会話",
-    ...geminiModelTranslations.ja,
+    geminiUsage: 'Gemini Helium · 無料で利用するには課金を設定していないプロジェクトのキーを使用してください。無料枠には上限があります。',
     ...senseiModeTranslations.ja,
     paginationPrevious: '前のページ', paginationNext: '次のページ', paginationPage: '{page}ページ',
     videoQueueAdd: '書き出しキューに追加', videoQueueHint: '追加した順に1件ずつ書き出します。アプリを開いたままにしてください。', videoQueueList: '書き出し一覧・待機{count}件', videoQueueTitle: '動画書き出し一覧', videoQueueWaiting: '待機中', videoQueueDone: '保存完了', videoQueueSummary: '{total}件中{done}件完了', videoQueueCancel: '{name}の書き出しをキャンセル',
@@ -170,7 +165,6 @@ const translations: Record<AppLanguage, Dictionary> = {
     termsTitle: '利用規約', tutorialTitle: '使い方', agreeTerms: '上記を確認し、同意します。', agreeStart: '同意して始める', skip: 'スキップ', previous: '戻る', start: '始める', next: '次へ', openAiStudio: 'Google AI Studio を開く',
   },
   zh: {
-    ...aiProviderTranslations.zh,
     ...chatImageTranslations.zh,
     cancelMessage: '取消回复',
     ...notificationTranslations.zh,
@@ -179,7 +173,7 @@ const translations: Record<AppLanguage, Dictionary> = {
     deleteRoomQuestion: "删除此聊天室、聊天记录和所有故事？",
     roomBusy: "请等待回复或故事生成完成后再编辑。",
     editRoom: "编辑聊天室", roomTitle: "聊天室名称", roomTitleRequired: "请输入聊天室名称。", roomStoryCount: "{count}个故事", roomContinueHint: "继续这个房间的对话和故事，随时生成新故事。", roomEditHint: "羁绊故事按钮显示在聊天之间，点击即可编辑对应剧本。房间名称和聊天的修改将用于后续对话与故事生成。", newConversation: "与{name}的对话",
-    ...geminiModelTranslations.zh,
+    geminiUsage: 'Gemini Helium · 如需免费使用，请使用未启用结算的项目密钥。免费用量有限。',
     ...senseiModeTranslations.zh,
     paginationPrevious: '上一页', paginationNext: '下一页', paginationPage: '第{page}页',
     videoQueueAdd: '添加到导出队列', videoQueueHint: '按添加顺序逐个导出。请保持应用运行。', videoQueueList: '导出列表 · {count}项等待', videoQueueTitle: '视频导出队列', videoQueueWaiting: '等待中', videoQueueDone: '保存完成', videoQueueSummary: '已完成{done}/{total}项', videoQueueCancel: '取消导出：{name}',

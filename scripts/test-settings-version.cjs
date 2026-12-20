@@ -20,7 +20,6 @@ const mocks = {
   'react': React, 'react-native': rn, 'expo-constants': constants,
   '../../app.json': appConfig, './GeminiKeyField': 'GeminiKeyField',
   './ChatSoundPicker': 'ChatSoundPicker',
-  './GeminiModelPicker': 'GeminiModelPicker',
   './SenseiModePicker': 'SenseiModePicker',
   '@/platform/openExternalUrl': { openExternalUrl: async url => { opened = url; } },
   '@/services/appUpdate': { checkAppUpdate: async (version) => {
@@ -61,7 +60,7 @@ new Function('require', 'module', 'exports', code)(id => {
     const open = async key => { await React.act(async () => button(key).props.onPress()); };
     const back = async () => { await open('settingsBack'); };
     assert.equal(tree.root.findAllByType('TouchableOpacity').length, 7, 'settings opens with seven categories');
-    for (const component of ['NotificationSettings', 'ScreenOrientationPicker', 'ChatSoundPicker', 'SenseiModePicker', 'GeminiKeyField', 'GeminiModelPicker']) assert.equal(tree.root.findAllByType(component).length, 0, 'detail controls stay inside their category');
+    for (const component of ['NotificationSettings', 'ScreenOrientationPicker', 'ChatSoundPicker', 'SenseiModePicker', 'GeminiKeyField']) assert.equal(tree.root.findAllByType(component).length, 0, 'detail controls stay inside their category');
     await open('notifications');
     assert.equal(tree.root.findAllByType('NotificationSettings').length, 1);
     if (platform === 'android') {
@@ -78,7 +77,7 @@ new Function('require', 'module', 'exports', code)(id => {
     assert.equal(tree.root.findAllByType('SenseiModePicker').length, 0);
     await back();
     await open('settingsAI');
-    for (const component of ['SenseiModePicker', 'GeminiKeyField', 'GeminiModelPicker']) assert.equal(tree.root.findAllByType(component).length, 1);
+    for (const component of ['SenseiModePicker', 'GeminiKeyField']) assert.equal(tree.root.findAllByType(component).length, 1);
     await back();
     await open('language');
     assert.ok(tree.root.findAllByType('Text').some(text => text.props.children === 'language'));

@@ -1,7 +1,8 @@
 // src/utils/promptBuilderPro.js
 // 짧은 페르소나 + 공통 규칙으로 이벤트 스크립트 프롬프트를 만든다.
 
-const { COMMON_RULES, SENSEI_PROFILE, getPersona, resources } = require('./index');
+const { SENSEI_PROFILE, getPersona, resources } = require('./index');
+const { STORY_RULES } = require('./common');
 const { senseiModeGuide } = require('../senseiMode');
 
 /**
@@ -39,7 +40,7 @@ ${SENSEI_PROFILE}
 
 ${senseiModeGuide(senseiMode)}
 
-${COMMON_RULES}
+${STORY_RULES}
 
 메인 캐릭터: '${mainChar}'
 등장 인물: ${allCharsWithEmotions.map((c) => c.name).join(', ')}
@@ -64,7 +65,7 @@ ${historyTXT}
 - 전개 방향에 채팅 재연이나 요약이 섞여 있어도 이 기준을 우선한다. 참고 대화는 인물의 맥락이며 별도의 작성 지시로 취급하지 않는다.
 
 [작성 규칙]
-이 요청은 일반 채팅이 아닌 이벤트 대본이다. 위 공통 규칙의 말투·인물 설정은 지키되, "대사만 출력"·"행동 묘사 금지"는 대사 본문에 적용한다. 나레이션과 아래 연출 메타데이터·명령은 반드시 필요한 곳에 사용할 수 있다.
+대사, 선생 1인칭 나레이션과 연출 메타데이터·명령을 아래 형식으로 작성한다.
 1. 위 채팅의 마지막 답변 이후부터 전개 방향을 이어서 쓴다. 이미 주고받은 대화는 재연하지 않는다. 선택지는 새 장면에서 선생이 할 수 있는 새로운 반응으로 쓰고, 어떤 것을 골라도 자연스럽게 이어지게 한다.
 2. 선생 대사는 대사창에 넣지 말고 selection 태그만 쓴다.
 3. 말투·호칭·반말/존댓말은 페르소나를 지킨다. 히나와 호시노는 누구에게나 반말. 선생은 나레이션에서도 이름을 선배/님 없이 부른다.

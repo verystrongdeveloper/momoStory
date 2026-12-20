@@ -1,10 +1,16 @@
 import { getApiKey, getRememberApiKey as readRemember, saveApiKey, subscribeStorage } from '@/storage';
-import { getGeminiModel } from './geminiModel';
-import { parseSelection, readProviderKeys } from '../shared/aiProviders';
 
-/** Active provider key. The legacy export name is kept for existing chat consumers. */
+/** 이번 실행에서 쓰는 Gemini 키. 없으면 빈 문자열. */
 export function getGeminiKey(): string {
-  return readProviderKeys(getApiKey())[parseSelection(getGeminiModel()).provider];
+  const raw = getApiKey();
+  // Older versions stored several keys in a single JSON object.
+  if (!raw.trimStart().startsWith('{')) return raw;
+  try {
+    const keys = JSON.parse(raw);
+    return keys.format === 'momo-provider-keys-v1' && typeof keys.gemini === 'string' ? keys.gemini.trim() : '';
+  } catch {
+    return '';
+  }
 }
 
 export function getRememberApiKey(): boolean {
@@ -12,9 +18,7 @@ export function getRememberApiKey(): boolean {
 }
 
 export function setGeminiKey(key: string, remember = readRemember()) {
-  const keys = readProviderKeys(getApiKey());
-  keys[parseSelection(getGeminiModel()).provider] = key.trim();
-  saveApiKey(Object.values(keys).some(Boolean) ? JSON.stringify({ format: 'momo-provider-keys-v1', ...keys }) : '', remember);
+  saveApiKey(key, remember);
 }
 
 export function subscribeGeminiKey(listener: () => void) {

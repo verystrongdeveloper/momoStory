@@ -6,8 +6,14 @@ export function throwIfOffline() {
   }
 }
 
+export function isGeminiKeyError(err: unknown): boolean {
+  return err instanceof Error && (
+    ('status' in err && err.status === 401) || /API key not valid|API_KEY_INVALID/i.test(err.message)
+  );
+}
+
 export function geminiFailureText(err: unknown): string {
-  if (err instanceof Error && 'code' in err && err.code === 'AI_PROVIDER_ERROR') return err.message;
+  if (isGeminiKeyError(err)) return 'Gemini API 키 인증에 실패했어요. 설정 → AI 및 대화에서 Google AI Studio의 유효한 키를 저장해 주세요.';
   if (err instanceof Error && (('code' in err && err.code === 'STORY_FORMAT_INVALID') || err.message.includes('스토리 형식을 바로잡지 못했습니다'))) {
     return '스토리 형식을 바로잡지 못했습니다. 다시 생성해 주세요.';
   }

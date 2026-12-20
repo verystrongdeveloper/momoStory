@@ -1,5 +1,4 @@
 import { type ChatImage } from '../../shared/chatImages';
-import { getGeminiModel } from '../geminiModel';
 import { getSenseiMode } from '../senseiMode';
 import { getGeminiKey } from '@/services/geminiKey';
 import { getAppLanguage } from '@/services/appLanguage';
@@ -13,7 +12,7 @@ async function post<T>(path: string, body: Record<string, unknown>, signal?: Abo
   if (signal?.aborted) throw Object.assign(new Error('REQUEST_CANCELED'), { name: 'AbortError' });
   throwIfOffline();
   const apiKey = getGeminiKey();
-  const payload = { ...body, language: getAppLanguage(), model: getGeminiModel() };
+  const payload = { ...body, language: getAppLanguage() };
   let res: Response;
   try {
     res = await fetch(`${API_URL}${path}`, {
@@ -27,6 +26,7 @@ async function post<T>(path: string, body: Record<string, unknown>, signal?: Abo
     throw new Error(GEMINI_OFFLINE_MESSAGE);
   }
   if (!res.ok) {
+    if (res.status === 401) throw Object.assign(new Error('GEMINI_KEY_INVALID'), { status: 401 });
     const detail = await res.text().catch(() => '');
     throw new Error(`[api] ${path} ${res.status} ${detail}`);
   }

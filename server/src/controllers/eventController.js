@@ -33,7 +33,7 @@ exports.createEvent = async (req, res) => {
   try {
     if (context) resetChatSessions(character, apiKey, sessionRoom);
     /* 1) 등장 인물 선정 — 캐릭터 채팅 세션과 분리한다 */
-    const selector = await getChat(character, GEMINI_MODEL, 'select', SELECTOR_SYSTEM, apiKey, req.body.language, sessionRoom, req.body.model);
+    const selector = await getChat(character, 'select', SELECTOR_SYSTEM, apiKey, req.body.language, sessionRoom);
     const selPrompt = buildSelectionPrompt(dialogHistory, senseiMode) + continuation;
     console.log('🧠 [등장 인물 선정 프롬프트]');
     console.log(selPrompt);
@@ -75,7 +75,7 @@ exports.createEvent = async (req, res) => {
     console.log(JSON.stringify(allCharsWithEmotions, null, 2));
 
     /* 2) 이벤트 스크립트 생성. 채팅 세션과 섞이지 않도록 세션을 분리한다. */
-    const proChat = await getChat(character, GEMINI_MODEL, 'event', EVENT_WRITER_SYSTEM, apiKey, req.body.language, sessionRoom, req.body.model);
+    const proChat = await getChat(character, 'event', EVENT_WRITER_SYSTEM, apiKey, req.body.language, sessionRoom);
     // ★ 변경: Pro 모델에게는 이제 '모든' 캐릭터(메인 + 추가)와 그들의 감정 리스트를 함께 넘겨줍니다.
     const eventPrompt = buildEventPromptPro(
       character,
@@ -96,6 +96,9 @@ exports.createEvent = async (req, res) => {
     return res.json({ eventScript: script, selection });
   } catch (err) {
     if (err.code === 'STORY_FORMAT_INVALID') return res.status(502).json({ error: '스토리 형식을 바로잡지 못했습니다. 다시 생성해 주세요.', code: err.code });
+    if (err?.status === 401 || err?.errorDetails?.some(item => item.reason === 'API_KEY_INVALID')) {
+      return res.status(401).json({ error: 'GEMINI_KEY_INVALID' });
+    }
     console.error(`[이벤트 생성 오류 - ${character}]`, err);
     return res.status(500).json({ error: '이벤트 생성 실패', detail: err.message });
   }

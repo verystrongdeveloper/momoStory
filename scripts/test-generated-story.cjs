@@ -50,9 +50,9 @@ function load(file, mocks) {
   const context = { id: 'format-check-room', messages: [{ sender: 'user', text: '복구해 보자' }, { sender: 'character', text: '해 볼게요!' }], scripts: [] };
   const direct = load('services/geminiClient/directClient.ts', {
     '@/services/geminiKey': { getGeminiKey: () => 'test-key' }, '@/services/appLanguage': { getAppLanguage: () => 'ko' },
-    '../senseiMode': { getSenseiMode: () => 'mild' }, '../geminiModel': { getGeminiModel: () => 'auto' },
+    '../senseiMode': { getSenseiMode: () => 'mild' },
     './rest': { userApiKey: key => key, resetChatSessions() {}, dialogKey: name => name,
-      sendWithFallback: async (_name, session, prompt) => session === 'select' ? '{"characters":[],"direction":"복구 완료"}' : writer(prompt) },
+      sendGeminiMessage: async (_name, session, prompt) => session === 'select' ? '{"characters":[],"direction":"복구 완료"}' : writer(prompt) },
   }).directClient;
   checked((await direct.createEvent('코유키', context)).eventScript);
   assert.equal(writerCalls.length, 2, 'mobile/direct path performs a single format repair');
@@ -60,7 +60,7 @@ function load(file, mocks) {
   await assert.rejects(direct.createEvent('코유키', context), error => error.code === 'STORY_FORMAT_INVALID');
   assert.equal(writerCalls.length, 2);
   const controller = load('server/src/controllers/eventController.js', {
-    '../services/geminiService': { GEMINI_MODEL: 'test', resetChatSessions() {}, getChat: async (_name, _model, session) => ({ sendMessage: async prompt => ({ response: { text: async () => session === 'select' ? '{"characters":[],"direction":"복구 완료"}' : writer(prompt) } }) }) },
+    '../services/geminiService': { GEMINI_MODEL: 'test', resetChatSessions() {}, getChat: async (_name, session) => ({ sendMessage: async prompt => ({ response: { text: async () => session === 'select' ? '{"characters":[],"direction":"복구 완료"}' : writer(prompt) } }) }) },
     './chatController': { readKey: () => 'test-key' },
   });
   let status = 200, body;

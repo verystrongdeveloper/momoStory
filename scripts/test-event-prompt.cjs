@@ -7,6 +7,7 @@ const { resources } = require('../shared/prompts/resources');
 const { personas, buildChatPrompt } = require('../shared/prompts');
 const { buildSelectionPrompt } = require('../shared/prompts/selectionPromptBuilder');
 const { withGenerationLanguage } = require('../shared/prompts/generationLanguage');
+const { COMMON_RULES, STORY_RULES } = require('../shared/prompts/common');
 function loadTs(file, mockRequire) {
   const mod = { exports: {} };
   new Function('require', 'module', 'exports', ts.transpileModule(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'), {
@@ -27,6 +28,11 @@ for (const name of Object.keys(personas)) {
   const prompt = buildEventPromptPro(name, [{ user: '안녕', ai: '왔어?' }], [{ name, emotions: resources[name].emotions }], '최근 대화에서 이어진 일상');
   assert.ok(prompt.includes(personas[name]), 'story generation must receive the shared character persona');
   assert.ok(buildChatPrompt(name).includes(personas[name]), 'chat generation must receive the same persona');
+  assert.ok(buildChatPrompt(name).includes(COMMON_RULES), 'chat keeps its dialogue rules');
+  assert.ok(prompt.includes(STORY_RULES), 'story uses its own narration and character rules');
+  for (const chatOnly of ['대사만 출력한다.', '괄호 지문, 행동·표정 묘사', "완전히 몰입해 '선생'과 한국어로 대화한다."]) {
+    assert.ok(!prompt.includes(chatOnly), 'story must not include conflicting chat instructions');
+  }
   for (const animation of ['shakeX', 'shakeY', 'slideX', 'slideY']) {
     assert.ok(prompt.includes(`- ${animation}:`));
     const sample = `${name} : 반응 [emotion : ${resources[name].emotions[0]}, animation : ${animation}, expression : sweat.png, sound : SE_Crow_04.wav]`;
@@ -47,7 +53,10 @@ for (const name of Object.keys(personas)) {
   for (const language of ['ko', 'en', 'ja', 'zh']) {
     const localized = withGenerationLanguage(prompt, language, 'event');
     assert.ok(localized.includes(prompt));
-    assert.ok(localized.includes('Preserve all asset filenames, animation identifiers'));
+    const preservationRule = language === 'ko'
+      ? '파일명, 애니메이션 ID, 구분자와 선택지 번호는 그대로 유지한다'
+      : 'Preserve all asset filenames, animation identifiers';
+    assert.ok(localized.slice(prompt.length).includes(preservationRule));
   }
   // The concrete example must be parseable with real assets and reactions.
   const example = prompt.split('[형식 예시]')[1].split('[사용 가능 bg]')[0];

@@ -1,5 +1,4 @@
 import { hasChatImages, validImage, type ChatImage } from '../shared/chatImages';
-import { normalizeModel } from '../shared/geminiModels';
 import { normalizeSenseiMode, type SenseiMode } from '../shared/senseiMode';
 import { normalizeChatSound, type ChatSoundId } from '../utils/chatPresentation';
 export type AppLanguage = 'ko' | 'en' | 'ja' | 'zh';
@@ -12,7 +11,6 @@ export type Preferences = {
   exportNotifications: boolean;
   notificationPreview: boolean;
   language: AppLanguage;
-  geminiModel: string;
   senseiMode: SenseiMode;
   chatSize: number;
   screenOrientation: ScreenOrientationMode;
@@ -77,7 +75,6 @@ export const DEFAULT_PREFERENCES: Preferences = {
   exportNotifications: true,
   notificationPreview: false,
   language: 'en',
-  geminiModel: 'auto',
   senseiMode: 'mild',
   chatSize: 1,
   screenOrientation: 'portrait',
@@ -171,7 +168,6 @@ export function parsePreferences(raw: string | null): Preferences {
       exportNotifications: parsed.exportNotifications !== false,
       notificationPreview: parsed.notificationPreview === true,
       language: parsed.language === 'ko' || parsed.language === 'en' || parsed.language === 'ja' || parsed.language === 'zh' ? parsed.language : DEFAULT_PREFERENCES.language,
-      geminiModel: normalizeModel(parsed.geminiModel),
       senseiMode: normalizeSenseiMode(parsed.senseiMode),
       chatSize: typeof parsed.chatSize === 'number' ? clampChatSize(parsed.chatSize) ?? DEFAULT_PREFERENCES.chatSize : DEFAULT_PREFERENCES.chatSize,
       screenOrientation: parsed.screenOrientation === 'landscape' ? 'landscape' : 'portrait',

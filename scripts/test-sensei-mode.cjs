@@ -28,9 +28,9 @@ const cast = [{ name: '후부키', emotions: ['fubuki_default.png'] }];
   }
   let mode = 'spicy', requests = [];
   const direct = load('services/geminiClient/directClient.ts', {
-    '../senseiMode': { getSenseiMode: () => mode }, '../geminiModel': { getGeminiModel: () => 'auto' },
+    '../senseiMode': { getSenseiMode: () => mode },
     '@/services/geminiKey': { getGeminiKey: () => 'test-key' }, '@/services/appLanguage': { getAppLanguage: () => 'ko' },
-    './rest': { dialogKey: name => name, userApiKey: key => key, resetChatSessions() {}, sendWithFallback: async (_character, session, prompt) => {
+    './rest': { dialogKey: name => name, userApiKey: key => key, resetChatSessions() {}, sendGeminiMessage: async (_character, session, prompt) => {
       requests.push({ session, prompt });
       if (session === 'select') { mode = 'mild'; return '{"characters":[],"direction":"도넛을 찾는다."}'; }
       return session === 'event' ? 'title : Test\n후부키 : 안녕\nendEvent' : '선생님도 참.';
@@ -44,7 +44,7 @@ const cast = [{ name: '후부키', emotions: ['fubuki_default.png'] }];
   assert.ok(requests.filter(r => r.session).every(r => r.prompt.includes('[선생 모드: mild]')), 'next generation picks up the new setting');
   mode = 'spicy'; let posted;
   const transport = load('services/geminiClient/expressTransport.ts', {
-    '../senseiMode': { getSenseiMode: () => mode }, '../geminiModel': { getGeminiModel: () => 'auto' },
+    '../senseiMode': { getSenseiMode: () => mode },
     '@/services/geminiKey': { getGeminiKey: () => '' }, '@/services/appLanguage': { getAppLanguage: () => 'ko' },
     './errors': { throwIfOffline() {} },
   }).expressTransport;
@@ -55,7 +55,7 @@ const cast = [{ name: '후부키', emotions: ['fubuki_default.png'] }];
   } finally { global.fetch = oldFetch; }
   requests = [];
   const controller = load('server/src/controllers/eventController.js', {
-    '../services/geminiService': { getChat: async (_name, _model, session) => ({ sendMessage: async prompt => {
+    '../services/geminiService': { getChat: async (_name, session) => ({ sendMessage: async prompt => {
       requests.push({ session, prompt });
       return { response: { text: () => session === 'select' ? '{"characters":[],"direction":"도넛"}' : 'title : Test\n후부키 : 안녕\nendEvent' } };
     } }) },

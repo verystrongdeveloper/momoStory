@@ -6,9 +6,8 @@ import { hasStoryAssets, parseStorySelection } from '../../shared/prompts/charac
 import { generateValidatedStory } from '../../shared/prompts/generatedStory';
 import { getGeminiKey } from '@/services/geminiKey';
 import { getAppLanguage } from '@/services/appLanguage';
-import { getGeminiModel } from '../geminiModel';
 import { getSenseiMode } from '../senseiMode';
-import { dialogKey, resetChatSessions, restoreConversation, sendWithFallback, userApiKey } from './rest';
+import { dialogKey, resetChatSessions, restoreConversation, sendGeminiMessage, userApiKey } from './rest';
 import { dialogPairs, continuationText, type ConversationContext } from '../../shared/conversation';
 import type { ChatRoom } from '@/shared/chatRoom';
 
@@ -46,7 +45,7 @@ export const directClient = {
     const language = getAppLanguage();
     const apiKey = readKey();
     if (!character) throw new Error('character 누락');
-    const triggerLine = await sendWithFallback(character, '', TRIGGER_MESSAGE, undefined, apiKey, language, room, undefined, signal);
+    const triggerLine = await sendGeminiMessage(character, '', TRIGGER_MESSAGE, undefined, apiKey, language, room, signal);
     return { triggerLine };
   },
 
@@ -57,7 +56,7 @@ export const directClient = {
     checkImageBudget(context?.messages ?? [], images);
     const sessionRoom = context ? `room-${context.id}` : room;
     if (context) restoreConversation(character, apiKey, sessionRoom, context);
-    const reply = await sendWithFallback(character, '', messageParts(message, images), undefined, apiKey, language, sessionRoom, undefined, signal);
+    const reply = await sendGeminiMessage(character, '', messageParts(message, images), undefined, apiKey, language, sessionRoom, signal);
     if (signal?.aborted) throw Object.assign(new Error('REQUEST_CANCELED'), { name: 'AbortError' });
     const eventReady = room === 'bond' && (context ? true : pushLog(character, apiKey, { user: message, ai: reply }));
     return { reply, eventReady };
@@ -65,7 +64,6 @@ export const directClient = {
 
   async createEvent(character: string, context?: ConversationContext) {
     const language = getAppLanguage();
-    const model = getGeminiModel();
     const senseiMode = getSenseiMode();
     const apiKey = readKey();
     if (!character) throw new Error('character 누락');
@@ -75,7 +73,7 @@ export const directClient = {
     if (dialogHistory.length < 1) throw new Error('dialogHistory 부족(최소 1쌍 필요)');
     if (context) resetChatSessions(character, apiKey, sessionRoom);
 
-    const rawSelText = await sendWithFallback(character, 'select', buildSelectionPrompt(dialogHistory, senseiMode) + continuation, SELECTOR_SYSTEM, apiKey, language, sessionRoom, model);
+    const rawSelText = await sendGeminiMessage(character, 'select', buildSelectionPrompt(dialogHistory, senseiMode) + continuation, SELECTOR_SYSTEM, apiKey, language, sessionRoom);
     const selection = parseStorySelection(character, rawSelText);
 
     const allCharsWithEmotions: { name: string; emotions: string[] }[] = [
@@ -92,7 +90,7 @@ export const directClient = {
 
     const eventPrompt = buildEventPromptPro(character, dialogHistory, allCharsWithEmotions, (selection.direction ?? '') + continuation, senseiMode);
     const script = await generateValidatedStory({
-      generate: repair => sendWithFallback(character, 'event', eventPrompt + (repair ?? ''), EVENT_WRITER_SYSTEM, apiKey, language, sessionRoom, model),
+      generate: repair => sendGeminiMessage(character, 'event', eventPrompt + (repair ?? ''), EVENT_WRITER_SYSTEM, apiKey, language, sessionRoom),
       names: allCharsWithEmotions.map(info => info.name),
       language,
     });

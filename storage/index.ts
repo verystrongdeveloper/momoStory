@@ -4,12 +4,11 @@ import { readStoryRecords, writeStoryRecords } from './storyStorage';
 import { migrateLegacyStorage } from './migrate';
 import { readInitialSync } from './prime';
 import { AppLanguage, DEFAULT_PREFERENCES, Preferences, ScreenOrientationMode, StoryRecord, clampChatSize, clampVolume } from './types';
-import { normalizeModel } from '../shared/geminiModels';
 import { normalizeSenseiMode, type SenseiMode } from '../shared/senseiMode';
 import { normalizeChatSound, type ChatSoundId } from '../utils/chatPresentation';
 
 type NotificationSetting = 'notificationsEnabled' | 'chatNotifications' | 'storyNotifications' | 'exportNotifications' | 'notificationPreview';
-type SettingKey = NotificationSetting | 'screenOrientation' | 'senseiMode' | 'geminiModel' | 'language' | 'chatSound' | 'chatSize' | 'bgmVolume' | 'sfxVolume' | 'greetMode' | 'rememberApiKey' | 'termsAccepted' | 'tutorialSeen';
+type SettingKey = NotificationSetting | 'screenOrientation' | 'senseiMode' | 'language' | 'chatSound' | 'chatSize' | 'bgmVolume' | 'sfxVolume' | 'greetMode' | 'rememberApiKey' | 'termsAccepted' | 'tutorialSeen';
 
 let synced = readInitialSync() != null;
 
@@ -51,7 +50,6 @@ export function getRememberApiKey() {
 }
 
 export function getSetting(key: 'chatSize' | 'bgmVolume' | 'sfxVolume'): number;
-export function getSetting(key: 'geminiModel'): string;
 export function getSetting(key: 'senseiMode'): SenseiMode;
 export function getSetting(key: 'language'): AppLanguage;
 export function getSetting(key: 'chatSound'): ChatSoundId;
@@ -73,7 +71,6 @@ async function persistAll() {
     exportNotifications: memory.exportNotifications,
     notificationPreview: memory.notificationPreview,
     language: memory.language,
-    geminiModel: memory.geminiModel,
     senseiMode: memory.senseiMode,
     chatSize: memory.chatSize,
     screenOrientation: memory.screenOrientation,
@@ -107,10 +104,6 @@ export function saveSetting(key: SettingKey, value: number | boolean | string) {
     const next = normalizeSenseiMode(value);
     if (next === memory.senseiMode) return;
     memory.senseiMode = next;
-  } else if (key === 'geminiModel') {
-    const next = normalizeModel(value);
-    if (next === memory.geminiModel) return;
-    memory.geminiModel = next;
   } else if (key === 'language') {
     if (value !== 'ko' && value !== 'en' && value !== 'ja' && value !== 'zh') return;
     if (value === memory.language) return;
@@ -167,7 +160,6 @@ async function pullAll() {
     notificationPreview: prefs.notificationPreview,
     apiKey,
     language: prefs.language,
-    geminiModel: prefs.geminiModel,
     senseiMode: prefs.senseiMode,
     chatSize: prefs.chatSize,
     screenOrientation: prefs.screenOrientation,

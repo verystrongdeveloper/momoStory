@@ -8,7 +8,6 @@ function load(file, mocks = {}) {
   const code = ts.transpileModule(fs.readFileSync(path.join(root, file), 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
   new Function('require', 'module', 'exports', code)(id => {
     if (Object.hasOwn(mocks, id)) return mocks[id];
-    if (id === '../shared/geminiModels') return require('../shared/geminiModels');
     if (id === '../shared/chatImages') return require('../shared/chatImages');
     if (id === '../shared/senseiMode') return require('../shared/senseiMode');
     if (id.startsWith('.')) return load(path.relative(root, path.resolve(root, path.dirname(file), `${id}.ts`)), mocks);
@@ -18,6 +17,7 @@ function load(file, mocks = {}) {
 }
 (async () => {
   const types = load('storage/types.ts');
+  assert.equal(types.parsePreferences('{"geminiModel":"old"}').geminiModel, undefined);
   assert.equal('includeBondStory' in types.parsePreferences('{"greetMode":true,"includeBondStory":false}'), false, 'legacy mode setting is ignored');
   let raw = JSON.stringify({ ...types.DEFAULT_PREFERENCES, includeBondStory: false });
   const prefsMocks = {
@@ -43,17 +43,13 @@ function load(file, mocks = {}) {
   storage.saveSetting('greetMode', true);
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(types.parsePreferences(raw).greetMode, true, 'other preferences still persist');
-  assert.equal(types.parsePreferences('{}').geminiModel, 'auto', 'existing users default to automatic');
   assert.equal(types.parsePreferences('{}').senseiMode, 'mild');
   assert.equal(types.parsePreferences('{"senseiMode":"unknown"}').senseiMode, 'mild');
   storage.saveSetting('senseiMode', 'spicy');
-  storage.saveSetting('geminiModel', 'gemini-4-argon');
   await new Promise(resolve => setImmediate(resolve));
   const restored = load('storage/index.ts', mocks);
   await restored.hydrateStorage();
-  assert.equal(restored.getSetting('geminiModel'), 'gemini-4-argon', 'model selection survives restart');
   assert.equal(restored.getSetting('senseiMode'), 'spicy', 'Sensei mode survives restart');
-  assert.equal(types.parsePreferences('{"geminiModel":"../invalid"}').geminiModel, 'auto');
 
   let resolveReply, rejectReply, resets = [];
   const transport = {
@@ -63,7 +59,6 @@ function load(file, mocks = {}) {
     createEvent: async () => ({ eventScript: 'story' }),
   };
   const { geminiClient } = load('services/geminiClient/index.ts', {
-    '../geminiModel': { getGeminiModel: () => 'auto' }, '../../shared/aiProviders': require('../shared/aiProviders'),
     'react-native': { Platform: { OS: 'android' } },
     './directClient': { directClient: transport }, './expressTransport': { expressTransport: transport }, './errors': {},
   });

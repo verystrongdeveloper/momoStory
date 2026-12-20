@@ -16,7 +16,7 @@ import {
 } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { geminiClient, geminiFailureText } from '@/services/geminiClient';
+import { geminiClient, geminiFailureText, isGeminiKeyError } from '@/services/geminiClient';
 import { getGeminiKey, subscribeGeminiKey } from '@/services/geminiKey';
 import { getGreetMode } from '@/services/greetMode';
 import { setPendingEvent } from '@/store/eventStore';
@@ -242,7 +242,7 @@ const CharacterChat: React.FC<Props> = ({ characterName, room = 'bond', displayN
         await playReply(triggerLine ?? '', generation);
       } catch (e) {
         if (session.getSnapshot().generation !== generation) return;
-        console.error('[CharacterChat] trigger 실패:', e);
+        if (!isGeminiKeyError(e)) console.error('[CharacterChat] trigger 실패:', e);
         setMessages((prev) => removeTyping(prev).concat({ sender: 'character', text: geminiFailureText(e), showImage: true }));
       } finally {
         if (session.getSnapshot().generation === generation) session.update({ isWaiting: false, replyController: undefined });
@@ -307,7 +307,7 @@ const CharacterChat: React.FC<Props> = ({ characterName, room = 'bond', displayN
       if (session.getSnapshot().generation === generation) session.update({ isWaiting: false, replyController: undefined });
     } catch (err) {
       if (session.getSnapshot().generation !== generation) return;
-      console.error('[CharacterChat] chat 실패:', err);
+      if (!isGeminiKeyError(err)) console.error('[CharacterChat] chat 실패:', err);
       session.update({ isWaiting: false, replyController: undefined });
       setMessages((prev) =>
         removeTyping(prev).concat({ sender: 'character', text: geminiFailureText(err), showImage: true }),
@@ -351,7 +351,7 @@ const CharacterChat: React.FC<Props> = ({ characterName, room = 'bond', displayN
       openStory(eventScript);
     } catch (e) {
       if (session.getSnapshot().generation !== generation) return;
-      console.error('[CharacterChat] 이벤트 생성 실패:', e);
+      if (!isGeminiKeyError(e)) console.error('[CharacterChat] 이벤트 생성 실패:', e);
       setMessages((prev) => [...prev, { sender: 'character', text: geminiFailureText(e) }]);
     } finally {
       if (session.getSnapshot().generation === generation) setWaiting(false);

@@ -45,7 +45,7 @@ exports.sendChat = async (req, res) => {
     checkImageBudget(context?.messages ?? [], images);
     const sessionRoom = context ? `room-${context.id}` : room;
     if (context) restoreConversation(character, apiKey, sessionRoom, context);
-    const chat   = await getChat(character, undefined, '', undefined, apiKey, req.body.language, sessionRoom, req.body.model);
+    const chat   = await getChat(character, '', undefined, apiKey, req.body.language, sessionRoom);
     const result = await chat.sendMessage(messageParts(message, images), { signal: controller.signal });
     if (controller.signal.aborted) return;
     const reply  = result.response.text();
@@ -61,6 +61,9 @@ exports.sendChat = async (req, res) => {
   } catch (err) {
     if (controller.signal.aborted) return;
     if (err?.message === 'INVALID_CHAT_IMAGES' || err?.message === 'CHAT_IMAGE_BUDGET') return res.status(400).json({ error: err.message });
+    if (err?.status === 401 || err?.errorDetails?.some(item => item.reason === 'API_KEY_INVALID')) {
+      return res.status(401).json({ error: 'GEMINI_KEY_INVALID' });
+    }
     console.error('[Gemini 오류]', err);
     res.status(500).json({ error: 'Gemini 응답 실패' });
   } finally {

@@ -28,7 +28,6 @@ export function readInitialSync(): StorageSnapshot | null {
       ...DEFAULT_PREFERENCES,
       apiKey,
       language: DEFAULT_PREFERENCES.language,
-      geminiModel: DEFAULT_PREFERENCES.geminiModel,
       senseiMode: DEFAULT_PREFERENCES.senseiMode,
       chatSize: DEFAULT_PREFERENCES.chatSize,
       rememberApiKey: apiKey.length > 0,

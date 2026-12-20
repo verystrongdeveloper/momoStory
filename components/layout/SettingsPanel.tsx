@@ -13,7 +13,6 @@ import {
   View,
 } from 'react-native';
 import GeminiKeyField from './GeminiKeyField';
-import GeminiModelPicker from './GeminiModelPicker';
 import SenseiModePicker from './SenseiModePicker';
 import ChatSoundPicker from './ChatSoundPicker';
 import InAppUpdate from './InAppUpdate';
@@ -283,7 +282,6 @@ export default function SettingsPanel({
 
       <View style={styles.keyWrap} onLayout={(event) => setKeyOffset(event.nativeEvent.layout.y)}>
         <GeminiKeyField onFocus={revealApiKey} />
-        <GeminiModelPicker />
       </View>
 
       </>}

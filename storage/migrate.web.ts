@@ -45,7 +45,6 @@ export async function migrateLegacyStorage(): Promise<boolean> {
     const prefs = {
       ...DEFAULT_PREFERENCES,
       language: DEFAULT_PREFERENCES.language,
-      geminiModel: DEFAULT_PREFERENCES.geminiModel,
       senseiMode: DEFAULT_PREFERENCES.senseiMode,
       chatSize: DEFAULT_PREFERENCES.chatSize,
       bgmVolume: parseVolume(oldVolumeRaw),

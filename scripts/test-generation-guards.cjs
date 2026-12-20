@@ -30,9 +30,9 @@ const history = Array.from({ length: 3 }, () => ({ user: 'hi', ai: 'hi' }));
 (async () => {
   let eventPrompt, selectionPrompt;
   const direct = load('services/geminiClient/directClient.ts', {
-    '../senseiMode': { getSenseiMode: () => 'mild' }, '../geminiModel': { getGeminiModel: () => 'auto' },
+    '../senseiMode': { getSenseiMode: () => 'mild' },
     '@/services/geminiKey': { getGeminiKey: () => 'test-key' }, '@/services/appLanguage': { getAppLanguage: () => 'ko' },
-    './rest': { dialogKey: c => c, userApiKey: k => k, sendWithFallback: async (_c, session, prompt) => {
+    './rest': { dialogKey: c => c, userApiKey: k => k, sendGeminiMessage: async (_c, session, prompt) => {
       if (session === 'select') { selectionPrompt = prompt; return response; }
       if (session === 'event') { eventPrompt = prompt; return rawScript; }
       return 'hi';
@@ -48,7 +48,7 @@ const history = Array.from({ length: 3 }, () => ({ user: 'hi', ai: 'hi' }));
   }
   assert.ok(eventPrompt.includes('등장 인물: 후부키, 호시노, 히나\n'));
   const controller = load('server/src/controllers/eventController.js', {
-    '../services/geminiService': { GEMINI_MODEL: 'auto', getChat: async (_c, _m, session) => ({ sendMessage: async prompt => {
+    '../services/geminiService': { GEMINI_MODEL: 'auto', getChat: async (_c, session) => ({ sendMessage: async prompt => {
       if (session === 'event') eventPrompt = prompt;
       return { response: { text: () => session === 'select' ? response : rawScript } };
     } }) },

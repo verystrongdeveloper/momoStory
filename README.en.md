@@ -1,49 +1,54 @@
-# MomoStory
+<h1 align="center">MomoStory</h1>
 
-[한국어](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
+<p align="center"><a href="README.md">한국어</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a></p>
 
-> An unofficial fan project where conversations with Blue Archive characters lead into relationship stories.
+<h3 align="center">What happens after the last MomoTalk message?</h3>
 
-[![Release](https://img.shields.io/github/v/release/verystrongdeveloper/momoAI?display_name=tag&label=release)](https://github.com/verystrongdeveloper/momoAI/releases/latest)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Android-5865F2)](https://github.com/verystrongdeveloper/momoAI/releases/latest)
-[![Built with Expo](https://img.shields.io/badge/built%20with-Expo-000020)](https://expo.dev/)
-
-## Overview
+Chat with a Blue Archive student, then play the next scene as Sensei. MomoStory is an unofficial fan project that turns a promise, a question or a running joke from your chat into a playable relationship story with dialogue choices.
 
 <p align="center">
-  <img src="docs/screenshots/character-chat.png" alt="MomoStory chat screen: talking with Hoshino and opening a relationship story" width="860" />
+  <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest/download/MomoStory.exe"><img alt="Windows · EXE" src="https://img.shields.io/badge/Windows%20·%20EXE-1769AA?style=for-the-badge"></a>
+  <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest/download/MomoStory.apk"><img alt="Android · APK" src="https://img.shields.io/badge/Android%20·%20APK-16765D?style=for-the-badge"></a>
+  <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/verystrongdeveloper/momoStory?style=for-the-badge&label=Release"></a>
 </p>
 
-<p align="center"><sub>Character chat — start a relationship story once you have built up a conversation.</sub></p>
+<p align="center"><a href="https://github.com/verystrongdeveloper/momoStory/releases/latest">All downloads and release notes</a></p>
 
-MomoStory offers one-on-one conversations shaped by each character's personality and speech style, followed by choice-based relationship stories built from the conversation. Backgrounds, character expressions, music, and sound effects bring the scenes to life.
+| Chat with a student in MomoTalk | Play the relationship story that follows |
+| :---: | :---: |
+| [![Chat with a student in MomoTalk](docs/screenshots/character-chat.png)](docs/screenshots/character-chat.png) | [![Play the relationship story that follows](docs/screenshots/bond-event.png)](docs/screenshots/bond-event.png) |
 
-<p align="center">
-  <img src="docs/screenshots/bond-event.png" alt="MomoStory relationship story player showing Hoshino's expression and dialogue" width="860" />
-</p>
+## Play your first story
 
-<p align="center"><sub>Story player — scenes combine character expressions, backgrounds, and dialogue.</sub></p>
+1. On Windows, run the EXE above or get the installer from Releases. On Android, install the APK.
+2. Open [Google AI Studio](https://aistudio.google.com/apikey) → Create your own Gemini API key, then paste it into **Settings → AI & conversations** and save it.
+3. Pick a student and exchange at least one message. Try asking Hoshino, “Want to go to the aquarium on our next day off?” After she replies, start a **relationship story** to see where the plan takes you.
 
-## Features
-
-| Feature | Description |
-| --- | --- |
-| 💬 Character chat | Persona-based conversations with supported characters such as Hoshino, Hina, and Mari. |
-| 🎬 Relationship stories | Generate and play scenes with dialogue choices based on your conversations. |
-| 🎵 Multimedia effects | Character expressions, backgrounds, music, and sound effects. |
-| 📚 Library | Save chats and stories, search by title or content, edit scripts, and create new ones. Each card is a chat room with story buttons between conversations. Keep chatting below each button and generate more stories. Edit the room title, chat messages and scripts. |
-| 📹 Video export | Export saved chats followed by their stories as 16:9 or 9:16 MP4 videos. Choices advance automatically in exported videos. |
-| 🌐 Languages | Korean (default), English, Japanese, and Simplified Chinese UI and new chat/story generation. Existing saved content is not automatically translated. |
-| ⚙️ Settings | Adjust chat size, sound, language, and your API key. |
-
-## Downloads
-
-Get the latest Windows application and Android APK from [GitHub Releases](https://github.com/verystrongdeveloper/momoAI/releases/latest).
-
-- **Windows**: the `MomoStory_*-setup.exe` installer or `MomoStory.exe`
-- **Android**: `MomoStory.apk`
-
+> Chat and story generation use Gemini Helium. For free access, use a key from a project without billing. Free usage limits apply.
+>
 > Android may require permission to install apps from this source. Unsigned Windows builds may trigger a SmartScreen warning.
+
+## Meet the eight students
+
+<table align="center">
+<tr><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_d638_c2dc_b178.png" alt="Hoshino" width="76"><br><b>Hoshino</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_d788_b098.png" alt="Hina" width="76"><br><b>Hina</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_b9c8_b9ac.png" alt="Mari" width="76"><br><b>Mari</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_d6c4_bd80_d0a4.png" alt="Fubuki" width="76"><br><b>Fubuki</b></td></tr>
+<tr><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_cf00_c774.png" alt="Kei" width="76"><br><b>Kei</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_cf54_c720_d0a4.png" alt="Koyuki" width="76"><br><b>Koyuki</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_c720_c6b0_ce74.png" alt="Yuuka" width="76"><br><b>Yuuka</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_d0a4_cfc4.png" alt="Kikyou" width="76"><br><b>Kikyou</b></td></tr>
+</table>
+
+Switch between Korean, English, Japanese and Simplified Chinese. The change applies to newly generated dialogue and stories.
+
+## After the first episode
+
+- Keep chatting in the same room to generate another episode that builds on earlier events.
+- Edit the script in your library, change the background, expressions, music or sound effects, then replay the scene.
+- Export chats and stories as landscape (16:9) or portrait (9:16) MP4 videos. Choices advance automatically in videos.
+
+> Attached images may be sent to Gemini again in follow-up messages. Stories from rooms where you have sent images cannot be published to the community archive.
+
+Enjoyed your story? Give MomoStory a **Star ⭐** or [tell us which student you’d like to meet next](https://github.com/verystrongdeveloper/momoStory/issues).
+
+<details>
+<summary><strong>For developers · Run from source, build and explore the code</strong></summary>
 
 ## Getting started
 
@@ -56,10 +61,11 @@ Get the latest Windows application and Android APK from [GitHub Releases](https:
 ### Install and run
 
 ```bash
-git clone https://github.com/verystrongdeveloper/momoAI.git
-cd momoAI
-npm install
-npx expo start
+git clone https://github.com/verystrongdeveloper/momoStory.git
+cd momoStory
+npm ci
+npm ci --prefix server
+npm run web
 ```
 
 Choose a browser, Android emulator, or Expo Go to try the app. Enter your Gemini API key in **Settings** to start chatting.
@@ -102,9 +108,9 @@ src-tauri/           Windows desktop package
 - Gemini API
 - GitHub Actions (Windows EXE / Android APK releases)
 
-## Supported characters
+[Community setup](docs/community-setup.md)
 
-The characters currently selectable in the chat screen are **Hoshino, Hina, and Mari**.
+</details>
 
 ## Disclaimer and rights
 

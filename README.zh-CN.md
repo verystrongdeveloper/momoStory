@@ -1,49 +1,54 @@
-# MomoStory
+<h1 align="center">MomoStory</h1>
 
-[한국어](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
+<p align="center"><a href="README.md">한국어</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a></p>
 
-> 与《蔚蓝档案》角色聊天，并将对话延续为羁绊剧情的非官方同人项目。
+<h3 align="center">如果在 MomoTalk 里许下的约定，变成了羁绊剧情呢？</h3>
 
-[![Release](https://img.shields.io/github/v/release/verystrongdeveloper/momoAI?display_name=tag&label=release)](https://github.com/verystrongdeveloper/momoAI/releases/latest)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Android-5865F2)](https://github.com/verystrongdeveloper/momoAI/releases/latest)
-[![Built with Expo](https://img.shields.io/badge/built%20with-Expo-000020)](https://expo.dev/)
-
-## 项目概览
+和《蔚蓝档案》的学生聊天，再以老师的视角体验后续故事。MomoStory 是一个非官方同人项目，能将聊天中的约定和烦恼写成带有对话选项的羁绊剧情。
 
 <p align="center">
-  <img src="docs/screenshots/character-chat.png" alt="MomoStory聊天界面：与星野交谈并开启羁绊剧情" width="860" />
+  <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest/download/MomoStory.exe"><img alt="Windows · EXE" src="https://img.shields.io/badge/Windows%20·%20EXE-1769AA?style=for-the-badge"></a>
+  <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest/download/MomoStory.apk"><img alt="Android · APK" src="https://img.shields.io/badge/Android%20·%20APK-16765D?style=for-the-badge"></a>
+  <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/verystrongdeveloper/momoStory?style=for-the-badge&label=Release"></a>
 </p>
 
-<p align="center"><sub>角色聊天——积累对话后，即可开启羁绊剧情。</sub></p>
+<p align="center"><a href="https://github.com/verystrongdeveloper/momoStory/releases/latest">全部下载与更新记录</a></p>
 
-MomoStory提供符合角色语气与性格的一对一聊天，以及根据对话内容展开、带有选项的羁绊剧情。背景、角色表情、BGM和音效共同营造场景氛围。
+| 在 MomoTalk 中与学生聊天 | 体验由对话生成的羁绊剧情 |
+| :---: | :---: |
+| [![在 MomoTalk 中与学生聊天](docs/screenshots/character-chat.png)](docs/screenshots/character-chat.png) | [![体验由对话生成的羁绊剧情](docs/screenshots/bond-event.png)](docs/screenshots/bond-event.png) |
 
-<p align="center">
-  <img src="docs/screenshots/bond-event.png" alt="MomoStory羁绊剧情播放器，显示星野的表情和台词" width="860" />
-</p>
+## 开启第一段羁绊剧情
 
-<p align="center"><sub>剧情播放器——结合角色表情、背景与台词呈现场景。</sub></p>
+1. Windows 用户可直接运行上方的 EXE，或从发布页下载安装程序。Android 用户请安装 APK。
+2. 打开 [Google AI Studio](https://aistudio.google.com/apikey) → 创建自己的 Gemini API 密钥，粘贴到应用的**设置 → AI与对话**中并保存。
+3. 选择一名学生，至少聊一个来回。试着问星野：“下个休息日一起去水族馆怎么样？”收到回复后，点击**羁绊剧情**，看看这次约定会带来怎样的故事。
 
-## 主要功能
-
-| 功能 | 说明 |
-| --- | --- |
-| 💬 角色聊天 | 与星野、日奈等受支持角色进行符合人设的对话。 |
-| 🎬 羁绊剧情 | 根据聊天内容生成并播放带有选项的剧情。 |
-| 🎵 多媒体演出 | 支持角色表情、背景图片、BGM和音效。 |
-| 📚 资料库 | 保存聊天与剧情，按标题或内容搜索，编辑脚本或新建脚本。每张卡片都是独立聊天室，羁绊故事按钮显示在对话之间，后续聊天在按钮下方继续。可编辑房间名称、对话和各故事的剧本。 |
-| 📹 视频导出 | 将已保存的聊天和剧情连续导出为16:9或9:16的MP4视频，视频中的选项会自动推进。 |
-| 🌐 多语言 | 支持韩语（默认）、英语、日语及简体中文界面，并按所选语言生成新的聊天与剧情。已有存档不会自动翻译。 |
-| ⚙️ 个性化设置 | 调整聊天大小、音量、语言和API密钥。 |
-
-## 下载
-
-请前往[GitHub Releases](https://github.com/verystrongdeveloper/momoAI/releases/latest)下载最新的Windows程序和Android APK。
-
-- **Windows**：安装程序 `MomoStory_*-setup.exe` 或 `MomoStory.exe`
-- **Android**：`MomoStory.apk`
-
+> 聊天和剧情生成均使用 Gemini Helium。如需免费使用，请使用未启用结算的项目密钥。免费用量有限。
+>
 > Android可能需要允许安装来自此来源的应用。未签名的Windows版本可能触发SmartScreen警告。
+
+## 可以聊天的八名学生
+
+<table align="center">
+<tr><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_d638_c2dc_b178.png" alt="星野" width="76"><br><b>星野</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_d788_b098.png" alt="日奈" width="76"><br><b>日奈</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_b9c8_b9ac.png" alt="玛丽" width="76"><br><b>玛丽</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_d6c4_bd80_d0a4.png" alt="吹雪" width="76"><br><b>吹雪</b></td></tr>
+<tr><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_cf00_c774.png" alt="凯伊" width="76"><br><b>凯伊</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_cf54_c720_d0a4.png" alt="小雪" width="76"><br><b>小雪</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_c720_c6b0_ce74.png" alt="优香" width="76"><br><b>优香</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_d0a4_cfc4.png" alt="桔梗" width="76"><br><b>桔梗</b></td></tr>
+</table>
+
+支持韩语、英语、日语和简体中文。切换语言后，新生成的对话和剧情会使用所选语言。
+
+## 第一集结束后
+
+- 在同一聊天室继续聊天，就能根据之前的经历生成下一集。
+- 在故事库中编辑剧本，调整背景、表情、音乐和音效，再回放场景。
+- 将聊天与剧情导出为横屏（16:9）或竖屏（9:16）MP4 视频。视频中的选项会自动推进。
+
+> 后续聊天可能会再次将附件图片发送给 Gemini。只要聊天室发送过图片，该房间的故事就无法发布到社区档案馆。
+
+如果喜欢这个项目，欢迎在 GitHub 上点亮 **Star ⭐**，也可以[告诉我们你想见到哪位学生](https://github.com/verystrongdeveloper/momoStory/issues)。
+
+<details>
+<summary><strong>开发者指南 · 源码运行、构建与项目结构</strong></summary>
 
 ## 开始使用
 
@@ -56,10 +61,11 @@ MomoStory提供符合角色语气与性格的一对一聊天，以及根据对�
 ### 安装与运行
 
 ```bash
-git clone https://github.com/verystrongdeveloper/momoAI.git
-cd momoAI
-npm install
-npx expo start
+git clone https://github.com/verystrongdeveloper/momoStory.git
+cd momoStory
+npm ci
+npm ci --prefix server
+npm run web
 ```
 
 可选择浏览器、Android模拟器或Expo Go运行。打开应用后，在**设置**中输入您自己的Gemini API密钥即可开始聊天。
@@ -102,9 +108,9 @@ src-tauri/           Windows桌面程序
 - Gemini API
 - GitHub Actions（Windows EXE / Android APK发布）
 
-## 支持的角色
+[社区配置](docs/community-setup.md)
 
-目前可在聊天界面选择的角色为**星野和日奈**。
+</details>
 
 ## 声明与权利
 

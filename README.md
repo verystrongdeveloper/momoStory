@@ -1,51 +1,54 @@
-# MomoStory
+<h1 align="center">MomoStory</h1>
 
-[한국어](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
+<p align="center"><a href="README.md">한국어</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a></p>
 
-> 블루 아카이브 캐릭터와 대화하고, 대화의 흐름을 인연 이벤트로 이어 가는 비공식 팬 프로젝트입니다.
+<h3 align="center">모모톡에서 나눈 약속이 인연 스토리가 된다면?</h3>
 
-[![Release](https://img.shields.io/github/v/release/verystrongdeveloper/momoAI?display_name=tag&label=release)](https://github.com/verystrongdeveloper/momoAI/releases/latest)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Android-5865F2)](https://github.com/verystrongdeveloper/momoAI/releases/latest)
-[![Built with Expo](https://img.shields.io/badge/built%20with-Expo-000020)](https://expo.dev/)
-
-## 한눈에 보기
+블루 아카이브 학생과 대화하고, 그다음 이야기를 선생님의 시점에서 플레이하세요. MomoStory는 대화 속 약속이나 고민을 바탕으로 선택지와 연출이 있는 새 에피소드를 만드는 비공식 팬 프로젝트입니다.
 
 <p align="center">
-  <img src="docs/screenshots/character-chat.png" alt="호시노와 대화하고 인연 이벤트를 시작하는 MomoStory 채팅 화면" width="860" />
+  <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest/download/MomoStory.exe"><img alt="Windows · EXE" src="https://img.shields.io/badge/Windows%20·%20EXE-1769AA?style=for-the-badge"></a>
+  <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest/download/MomoStory.apk"><img alt="Android · APK" src="https://img.shields.io/badge/Android%20·%20APK-16765D?style=for-the-badge"></a>
+  <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/verystrongdeveloper/momoStory?style=for-the-badge&label=Release"></a>
 </p>
 
-<p align="center"><sub>캐릭터 대화 — 대화가 쌓이면 인연 이벤트를 바로 시작할 수 있습니다.</sub></p>
+<p align="center"><a href="https://github.com/verystrongdeveloper/momoStory/releases/latest">전체 다운로드 및 변경 기록</a></p>
 
-MomoStory는 캐릭터의 말투와 성격을 반영한 1:1 대화, 그리고 대화 맥락을 바탕으로 전개되는 선택형 인연 이벤트를 제공합니다. 배경·표정·BGM·효과음으로 장면의 분위기까지 함께 즐길 수 있습니다.
+| 학생과 모모톡으로 대화하기 | 이어지는 인연 스토리 플레이하기 |
+| :---: | :---: |
+| [![학생과 모모톡으로 대화하기](docs/screenshots/character-chat.png)](docs/screenshots/character-chat.png) | [![이어지는 인연 스토리 플레이하기](docs/screenshots/bond-event.png)](docs/screenshots/bond-event.png) |
 
-<p align="center">
-  <img src="docs/screenshots/bond-event.png" alt="호시노의 표정과 대사가 표시된 MomoStory 인연 이벤트 플레이어 화면" width="860" />
-</p>
+## 첫 번째 인연 스토리 만들기
 
-<p align="center"><sub>인연 이벤트 플레이어 — 캐릭터 표정, 배경, 대사와 함께 장면을 재생합니다.</sub></p>
+1. Windows에서는 위의 EXE를 실행하거나 릴리즈에서 설치 파일을 받으세요. Android에서는 APK를 설치하세요.
+2. [Google AI Studio](https://aistudio.google.com/apikey)에서 본인의 Gemini API 키를 발급받아 앱의 **설정 → AI 및 대화**에 붙여넣고 저장하세요.
+3. 학생을 고르고 한 번 이상 대화를 주고받으세요. 예를 들어 호시노에게 “다음 휴일에 수족관 갈까?”라고 물어보세요. 답장이 오면 **인연 스토리**를 눌러 둘의 약속이 어떤 사건으로 이어지는지 확인하세요.
 
-## 주요 기능
-
-| 기능 | 설명 |
-| --- | --- |
-| 💬 캐릭터 채팅 | 호시노, 히나, 마리 등 지원 캐릭터와 페르소나 기반으로 대화합니다. |
-| 🎬 인연 이벤트 | 대화 결과를 바탕으로 선택지가 있는 스토리 장면을 생성·재생합니다. |
-| 🎵 멀티미디어 연출 | 캐릭터 표정, 배경 이미지, BGM, 효과음으로 이벤트를 구성합니다. |
-| 📚 라이브러리 | 채팅과 스토리를 저장하고, 제목/내용 검색·대본 편집·새로 만들기를 지원합니다. 카드마다 독립된 채팅방에서 대화와 인연 스토리 버튼이 순서대로 이어집니다. 버튼 아래에서 계속 채팅하고 새 스토리 버튼을 추가하며, 방 제목·대화·각 대본을 수정할 수 있습니다. |
-| 📹 영상 추출 | 저장된 채팅과 스토리를 16:9 또는 9:16 MP4로 추출합니다. 영상에서는 선택지를 자동으로 진행합니다. |
-| 🌐 다국어 | 한국어(기본), English, 日本語, 中文(간체) UI와 해당 언어의 새 채팅·스토리 생성을 지원합니다. 기존 저장본은 자동 번역하지 않습니다. |
-| ⚙️ 개인 설정 | 채팅 크기·사운드·언어·API 키를 앱 설정에서 관리합니다. |
-
-커뮤니티 기능은 별도 Supabase 연결이 필요합니다. 익명 게시·좋아요 목록·댓글과 서버 제한의 설정 방법은 [커뮤니티 연결 안내](docs/community-setup.md)를 참고하세요.
-
-## 다운로드
-
-최신 Windows 프로그램과 Android APK는 [GitHub Releases](https://github.com/verystrongdeveloper/momoAI/releases/latest)에서 받을 수 있습니다.
-
-- **Windows**: `MomoStory_*-setup.exe` 설치 파일 또는 `MomoStory.exe`
-- **Android**: `MomoStory.apk`
-
+> 대화와 스토리 생성에 Gemini Helium을 사용합니다. 무료로 이용하려면 결제가 연결되지 않은 프로젝트의 키를 사용하세요. 무료 사용량에는 한도가 있습니다.
+>
 > Android 설치 시 출처를 알 수 없는 앱 설치 허용이 필요할 수 있습니다. Windows 파일은 코드 서명 전까지 SmartScreen 경고가 표시될 수 있습니다.
+
+## 대화할 수 있는 학생 8명
+
+<table align="center">
+<tr><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_d638_c2dc_b178.png" alt="호시노" width="76"><br><b>호시노</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_d788_b098.png" alt="히나" width="76"><br><b>히나</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_b9c8_b9ac.png" alt="마리" width="76"><br><b>마리</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_d6c4_bd80_d0a4.png" alt="후부키" width="76"><br><b>후부키</b></td></tr>
+<tr><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_cf00_c774.png" alt="케이" width="76"><br><b>케이</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_cf54_c720_d0a4.png" alt="코유키" width="76"><br><b>코유키</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_c720_c6b0_ce74.png" alt="유우카" width="76"><br><b>유우카</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_d0a4_cfc4.png" alt="키쿄" width="76"><br><b>키쿄</b></td></tr>
+</table>
+
+한국어·영어·일본어·중국어 간체를 지원합니다. 언어 변경은 새로 생성하는 대화와 스토리부터 적용됩니다.
+
+## 한 편을 끝내고 나면
+
+- 같은 방에서 대화를 이어 가면 이전 사건을 반영한 다음 에피소드를 만들 수 있습니다.
+- 라이브러리에서 대본을 수정하고 배경·표정·음악·효과음을 바꿔 장면을 다시 재생해 보세요.
+- 채팅과 스토리를 가로형(16:9) 또는 세로형(9:16) MP4로 저장할 수 있습니다. 영상에서는 선택지가 자동으로 진행됩니다.
+
+> 이미지를 첨부하면 이후 대화에도 해당 이미지가 Gemini로 전송될 수 있습니다. 이미지를 보낸 적이 있는 방의 스토리는 아카이브에 공개할 수 없습니다.
+
+재밌게 플레이했다면 GitHub에서 **Star ⭐**로 응원해 주세요. [다음에 만나고 싶은 학생이나 개선 의견을 남겨 주세요](https://github.com/verystrongdeveloper/momoStory/issues).
+
+<details>
+<summary><strong>개발자용 · 소스 실행, 빌드 및 프로젝트 구조</strong></summary>
 
 ## 시작하기
 
@@ -58,10 +61,11 @@ MomoStory는 캐릭터의 말투와 성격을 반영한 1:1 대화, 그리고 �
 ### 설치 및 실행
 
 ```bash
-git clone https://github.com/verystrongdeveloper/momoAI.git
-cd momoAI
-npm install
-npx expo start
+git clone https://github.com/verystrongdeveloper/momoStory.git
+cd momoStory
+npm ci
+npm ci --prefix server
+npm run web
 ```
 
 브라우저·Android 에뮬레이터·Expo Go 중 원하는 환경에서 실행할 수 있습니다. 앱을 연 뒤 **설정**에서 본인의 Gemini API 키를 입력하면 대화를 시작할 수 있습니다.
@@ -104,9 +108,9 @@ src-tauri/           Windows 데스크톱 패키지
 - Gemini API
 - GitHub Actions (Windows EXE / Android APK 릴리스)
 
-## 지원 캐릭터
+[커뮤니티 연결](docs/community-setup.md)
 
-현재 채팅 화면에서 선택할 수 있는 캐릭터는 **호시노, 히나, 마리**입니다.
+</details>
 
 ## 안내 및 권리
 

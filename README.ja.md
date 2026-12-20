@@ -1,49 +1,54 @@
-# MomoStory
+<h1 align="center">MomoStory</h1>
 
-[한국어](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
+<p align="center"><a href="README.md">한국어</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a></p>
 
-> 『ブルーアーカイブ』のキャラクターと会話し、その流れから絆ストーリーへつなげる非公式ファンプロジェクトです。
+<h3 align="center">モモトークで交わした約束が、絆ストーリーになったら？</h3>
 
-[![Release](https://img.shields.io/github/v/release/verystrongdeveloper/momoAI?display_name=tag&label=release)](https://github.com/verystrongdeveloper/momoAI/releases/latest)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Android-5865F2)](https://github.com/verystrongdeveloper/momoAI/releases/latest)
-[![Built with Expo](https://img.shields.io/badge/built%20with-Expo-000020)](https://expo.dev/)
-
-## 概要
+ブルーアーカイブの生徒とチャットして、その続きを先生の視点でプレイ。MomoStoryは、会話の中の約束や悩みから、選択肢のある絆ストーリーを生成する非公式ファンプロジェクトです。
 
 <p align="center">
-  <img src="docs/screenshots/character-chat.png" alt="ホシノと会話し、絆ストーリーを開始できるMomoStoryのチャット画面" width="860" />
+  <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest/download/MomoStory.exe"><img alt="Windows · EXE" src="https://img.shields.io/badge/Windows%20·%20EXE-1769AA?style=for-the-badge"></a>
+  <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest/download/MomoStory.apk"><img alt="Android · APK" src="https://img.shields.io/badge/Android%20·%20APK-16765D?style=for-the-badge"></a>
+  <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/verystrongdeveloper/momoStory?style=for-the-badge&label=Release"></a>
 </p>
 
-<p align="center"><sub>キャラクターチャット — 会話を重ねると、絆ストーリーを開始できます。</sub></p>
+<p align="center"><a href="https://github.com/verystrongdeveloper/momoStory/releases/latest">ダウンロード一覧・更新履歴</a></p>
 
-MomoStoryでは、キャラクターの口調や性格を反映した1対1の会話と、その会話をもとに展開する選択肢付きの絆ストーリーを楽しめます。背景・表情・BGM・効果音で、シーンの雰囲気も演出します。
+| モモトークで生徒と会話 | 会話の続きが絆ストーリーに |
+| :---: | :---: |
+| [![モモトークで生徒と会話](docs/screenshots/character-chat.png)](docs/screenshots/character-chat.png) | [![会話の続きが絆ストーリーに](docs/screenshots/bond-event.png)](docs/screenshots/bond-event.png) |
 
-<p align="center">
-  <img src="docs/screenshots/bond-event.png" alt="ホシノの表情とセリフを表示するMomoStoryの絆ストーリープレイヤー" width="860" />
-</p>
+## 初めての絆ストーリー
 
-<p align="center"><sub>ストーリープレイヤー — キャラクターの表情、背景、セリフとともにシーンを再生します。</sub></p>
+1. Windowsでは上のEXEを実行するか、リリース一覧からインストーラーを入手します。AndroidではAPKをインストールします。
+2. [Google AI Studio](https://aistudio.google.com/apikey)で自分のGemini APIキーを取得し、アプリの**設定 → AIと会話**に貼り付けて保存します。
+3. 生徒を選んで、メッセージを1往復以上やり取りします。例えばホシノに「次の休み、水族館に行かない？」と聞いてみましょう。返信が届いたら**絆ストーリー**を始めて、約束の続きを楽しめます。
 
-## 主な機能
-
-| 機能 | 説明 |
-| --- | --- |
-| 💬 キャラクターチャット | ホシノやヒナなど、対応キャラクターのペルソナを反映した会話。 |
-| 🎬 絆ストーリー | 会話の内容をもとに、選択肢付きのストーリーを生成・再生。 |
-| 🎵 マルチメディア演出 | キャラクターの表情、背景画像、BGM、効果音。 |
-| 📚 ライブラリ | チャットとストーリーの保存、タイトル／内容による検索、台本編集、新規作成。カードごとのルームで会話と絆ストーリーボタンが順に続きます。ボタンの下で会話を続け、ルーム名・会話・各台本を編集できます。 |
-| 📹 動画の書き出し | 保存したチャットとストーリーを、16:9または9:16のMP4動画として連続で書き出し。動画内の選択肢は自動で進みます。 |
-| 🌐 多言語対応 | 韓国語（初期設定）・英語・日本語・簡体字中国語のUIと、新規チャット／ストーリー生成。保存済みの内容は自動翻訳されません。 |
-| ⚙️ 個人設定 | チャットの大きさ、音量、言語、APIキーを設定。 |
-
-## ダウンロード
-
-最新のWindowsアプリとAndroid APKは、[GitHub Releases](https://github.com/verystrongdeveloper/momoAI/releases/latest)からダウンロードできます。
-
-- **Windows**：インストーラー `MomoStory_*-setup.exe` または `MomoStory.exe`
-- **Android**：`MomoStory.apk`
-
+> 会話とストーリーの生成にはGemini Heliumを使用します。無料で利用するには、課金を設定していないプロジェクトのキーを使ってください。無料枠には上限があります。
+>
 > Androidでは、この提供元からのアプリのインストール許可が必要になる場合があります。未署名のWindowsビルドでは、SmartScreenの警告が表示される場合があります。
+
+## 会話できる8人の生徒
+
+<table align="center">
+<tr><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_d638_c2dc_b178.png" alt="ホシノ" width="76"><br><b>ホシノ</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_d788_b098.png" alt="ヒナ" width="76"><br><b>ヒナ</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_b9c8_b9ac.png" alt="マリー" width="76"><br><b>マリー</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_d6c4_bd80_d0a4.png" alt="フブキ" width="76"><br><b>フブキ</b></td></tr>
+<tr><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_cf00_c774.png" alt="ケイ" width="76"><br><b>ケイ</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_cf54_c720_d0a4.png" alt="コユキ" width="76"><br><b>コユキ</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_c720_c6b0_ce74.png" alt="ユウカ" width="76"><br><b>ユウカ</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_d0a4_cfc4.png" alt="キキョウ" width="76"><br><b>キキョウ</b></td></tr>
+</table>
+
+韓国語・英語・日本語・簡体字中国語に対応。言語の変更は新しく生成する会話とストーリーに反映されます。
+
+## エピソードを読み終えたら
+
+- 同じルームで会話を続けると、これまでの出来事を踏まえた次のエピソードを生成できます。
+- ライブラリで台本を編集し、背景・表情・BGM・効果音を変えて再生できます。
+- チャットとストーリーを横長（16:9）または縦長（9:16）のMP4動画として保存できます。動画では選択肢が自動で進みます。
+
+> 添付した画像は、その後の会話でもGeminiに送信されることがあります。一度でも画像を送ったルームのストーリーはアーカイブに公開できません。
+
+楽しんでいただけたら、GitHubの **Star ⭐** で応援してください。[次に会いたい生徒や改善のアイデアも募集中です](https://github.com/verystrongdeveloper/momoStory/issues)。
+
+<details>
+<summary><strong>開発者向け · ソースからの起動、ビルド、構成</strong></summary>
 
 ## はじめに
 
@@ -56,10 +61,11 @@ MomoStoryでは、キャラクターの口調や性格を反映した1対1の会
 ### インストールと起動
 
 ```bash
-git clone https://github.com/verystrongdeveloper/momoAI.git
-cd momoAI
-npm install
-npx expo start
+git clone https://github.com/verystrongdeveloper/momoStory.git
+cd momoStory
+npm ci
+npm ci --prefix server
+npm run web
 ```
 
 ブラウザー、Androidエミュレーター、Expo Goから実行環境を選べます。起動後、**設定**にご自身のGemini APIキーを入力すると会話を開始できます。
@@ -102,9 +108,9 @@ src-tauri/           Windowsデスクトップパッケージ
 - Gemini API
 - GitHub Actions（Windows EXE / Android APKのリリース）
 
-## 対応キャラクター
+[コミュニティの設定](docs/community-setup.md)
 
-現在、チャット画面で選択できるキャラクターは**ホシノとヒナ**です。
+</details>
 
 ## 注意事項・権利について
 

@@ -2,9 +2,11 @@
 
 <p align="center"><a href="README.md">한국어</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a></p>
 
-<h3 align="center">如果在 MomoTalk 里许下的约定，变成了羁绊剧情呢？</h3>
+<h3 align="center">如果和喜欢的角色聊着聊着，就能走进故事里呢？</h3>
 
-和《蔚蓝档案》的学生聊天，再以老师的视角体验后续故事。MomoStory 是一个非官方同人项目，能将聊天中的约定和烦恼写成带有对话选项的羁绊剧情。
+MomoStory 是一个面向二次元游戏玩家的非官方同人项目。你可以和角色聊天，再由 AI 把对话里的约定和烦恼写成带有选项、配乐和表情演出的故事。
+
+> **目前仅支持《蔚蓝档案》。** 你可以通过 MomoTalk 与八名学生聊天，以老师的视角体验羁绊剧情。我们计划逐步支持更多二次元游戏。
 
 <p align="center">
   <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest/download/MomoStory.exe"><img alt="Windows · EXE" src="https://img.shields.io/badge/Windows%20·%20EXE-1769AA?style=for-the-badge"></a>
@@ -28,7 +30,7 @@
 >
 > Android可能需要允许安装来自此来源的应用。未签名的Windows版本可能触发SmartScreen警告。
 
-## 可以聊天的八名学生
+## 蔚蓝档案 · 可以聊天的八名学生
 
 <table align="center">
 <tr><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_d638_c2dc_b178.png" alt="星野" width="76"><br><b>星野</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_d788_b098.png" alt="日奈" width="76"><br><b>日奈</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_b9c8_b9ac.png" alt="玛丽" width="76"><br><b>玛丽</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_d6c4_bd80_d0a4.png" alt="吹雪" width="76"><br><b>吹雪</b></td></tr>
@@ -45,7 +47,7 @@
 
 > 后续聊天可能会再次将附件图片发送给 Gemini。只要聊天室发送过图片，该房间的故事就无法发布到社区档案馆。
 
-如果喜欢这个项目，欢迎在 GitHub 上点亮 **Star ⭐**，也可以[告诉我们你想见到哪位学生](https://github.com/verystrongdeveloper/momoStory/issues)。
+如果喜欢这个项目，欢迎在 GitHub 上点亮 **Star ⭐**，也可以[告诉我们你希望加入哪些游戏和角色](https://github.com/verystrongdeveloper/momoStory/issues)。
 
 <details>
 <summary><strong>开发者指南 · 源码运行、构建与项目结构</strong></summary>
@@ -114,4 +116,4 @@ src-tauri/           Windows桌面程序
 
 ## 声明与权利
 
-MomoStory是**基于《蔚蓝档案》的非官方、非营利同人二次创作项目**。《蔚蓝档案》及相关角色、图片、音乐等内容的权利归各自权利人所有。本项目与Nexon或Nexon Games不存在关联。禁止商业使用。
+MomoStory是**非官方、非营利同人二次创作项目**。《蔚蓝档案》及相关角色、图片、音乐等内容的权利归各自权利人所有。本项目与Nexon或Nexon Games不存在关联。禁止商业使用。

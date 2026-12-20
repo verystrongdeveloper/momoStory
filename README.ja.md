@@ -2,9 +2,11 @@
 
 <p align="center"><a href="README.md">한국어</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a></p>
 
-<h3 align="center">モモトークで交わした約束が、絆ストーリーになったら？</h3>
+<h3 align="center">推しとの会話が、あなただけの物語になったら？</h3>
 
-ブルーアーカイブの生徒とチャットして、その続きを先生の視点でプレイ。MomoStoryは、会話の中の約束や悩みから、選択肢のある絆ストーリーを生成する非公式ファンプロジェクトです。
+MomoStoryは、ゲームのキャラクターとチャットし、その続きをプレイできる非公式ファンプロジェクトです。会話の中の約束や悩みをもとに、AIが選択肢や演出のあるエピソードを作ります。
+
+> **現在はブルーアーカイブのみ対応。** モモトークで8人の生徒と会話し、先生の視点で絆ストーリーを楽しめます。今後はほかのゲームにも対応する予定です。
 
 <p align="center">
   <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest/download/MomoStory.exe"><img alt="Windows · EXE" src="https://img.shields.io/badge/Windows%20·%20EXE-1769AA?style=for-the-badge"></a>
@@ -28,7 +30,7 @@
 >
 > Androidでは、この提供元からのアプリのインストール許可が必要になる場合があります。未署名のWindowsビルドでは、SmartScreenの警告が表示される場合があります。
 
-## 会話できる8人の生徒
+## ブルーアーカイブ · 会話できる8人の生徒
 
 <table align="center">
 <tr><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_d638_c2dc_b178.png" alt="ホシノ" width="76"><br><b>ホシノ</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_d788_b098.png" alt="ヒナ" width="76"><br><b>ヒナ</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_b9c8_b9ac.png" alt="マリー" width="76"><br><b>マリー</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_d6c4_bd80_d0a4.png" alt="フブキ" width="76"><br><b>フブキ</b></td></tr>
@@ -45,7 +47,7 @@
 
 > 添付した画像は、その後の会話でもGeminiに送信されることがあります。一度でも画像を送ったルームのストーリーはアーカイブに公開できません。
 
-楽しんでいただけたら、GitHubの **Star ⭐** で応援してください。[次に会いたい生徒や改善のアイデアも募集中です](https://github.com/verystrongdeveloper/momoStory/issues)。
+楽しんでいただけたら、GitHubの **Star ⭐** で応援してください。[次に遊びたい作品や会いたいキャラクターを教えてください](https://github.com/verystrongdeveloper/momoStory/issues)。
 
 <details>
 <summary><strong>開発者向け · ソースからの起動、ビルド、構成</strong></summary>
@@ -114,4 +116,4 @@ src-tauri/           Windowsデスクトップパッケージ
 
 ## 注意事項・権利について
 
-MomoStoryは、**『ブルーアーカイブ』を題材とした非公式・非営利の二次創作ファンプロジェクト**です。『ブルーアーカイブ』および関連するキャラクター・画像・音楽などの権利は、それぞれの権利者に帰属します。本プロジェクトは、ネクソンおよびネクソンゲームズとは関係ありません。商用利用を禁止します。
+MomoStoryは、**非公式・非営利の二次創作ファンプロジェクト**です。『ブルーアーカイブ』および関連するキャラクター・画像・音楽などの権利は、それぞれの権利者に帰属します。本プロジェクトは、ネクソンおよびネクソンゲームズとは関係ありません。商用利用を禁止します。

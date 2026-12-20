@@ -2,9 +2,11 @@
 
 <p align="center"><a href="README.md">한국어</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a></p>
 
-<h3 align="center">모모톡에서 나눈 약속이 인연 스토리가 된다면?</h3>
+<h3 align="center">좋아하는 캐릭터와 나눈 대화가 한 편의 이야기가 된다면?</h3>
 
-블루 아카이브 학생과 대화하고, 그다음 이야기를 선생님의 시점에서 플레이하세요. MomoStory는 대화 속 약속이나 고민을 바탕으로 선택지와 연출이 있는 새 에피소드를 만드는 비공식 팬 프로젝트입니다.
+MomoStory는 서브컬처 게임 캐릭터와 대화하고 그다음 이야기를 직접 플레이하는 비공식 팬 프로젝트입니다. AI가 대화 속 약속이나 고민을 바탕으로 선택지와 연출이 있는 에피소드를 만듭니다.
+
+> **현재는 블루 아카이브만 지원합니다.** 학생 8명과 모모톡을 나누고 선생님의 시점에서 인연 스토리를 즐길 수 있습니다. 앞으로 다른 서브컬처 게임으로 지원 범위를 넓힐 예정입니다.
 
 <p align="center">
   <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest/download/MomoStory.exe"><img alt="Windows · EXE" src="https://img.shields.io/badge/Windows%20·%20EXE-1769AA?style=for-the-badge"></a>
@@ -28,7 +30,7 @@
 >
 > Android 설치 시 출처를 알 수 없는 앱 설치 허용이 필요할 수 있습니다. Windows 파일은 코드 서명 전까지 SmartScreen 경고가 표시될 수 있습니다.
 
-## 대화할 수 있는 학생 8명
+## 블루 아카이브 · 대화할 수 있는 학생 8명
 
 <table align="center">
 <tr><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_d638_c2dc_b178.png" alt="호시노" width="76"><br><b>호시노</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_d788_b098.png" alt="히나" width="76"><br><b>히나</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_b9c8_b9ac.png" alt="마리" width="76"><br><b>마리</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_d6c4_bd80_d0a4.png" alt="후부키" width="76"><br><b>후부키</b></td></tr>
@@ -45,7 +47,7 @@
 
 > 이미지를 첨부하면 이후 대화에도 해당 이미지가 Gemini로 전송될 수 있습니다. 이미지를 보낸 적이 있는 방의 스토리는 아카이브에 공개할 수 없습니다.
 
-재밌게 플레이했다면 GitHub에서 **Star ⭐**로 응원해 주세요. [다음에 만나고 싶은 학생이나 개선 의견을 남겨 주세요](https://github.com/verystrongdeveloper/momoStory/issues).
+재밌게 플레이했다면 GitHub에서 **Star ⭐**로 응원해 주세요. [다음에 만나고 싶은 게임과 캐릭터를 알려 주세요](https://github.com/verystrongdeveloper/momoStory/issues).
 
 <details>
 <summary><strong>개발자용 · 소스 실행, 빌드 및 프로젝트 구조</strong></summary>
@@ -114,4 +116,4 @@ src-tauri/           Windows 데스크톱 패키지
 
 ## 안내 및 권리
 
-MomoStory는 **블루 아카이브를 기반으로 한 비공식·비영리 2차 창작 팬 프로젝트**입니다. 블루 아카이브 및 관련 캐릭터·이미지·음악 등의 권리는 각 권리자에게 있으며, 본 프로젝트는 넥슨 또는 넥슨게임즈와 관련이 없습니다. 상업적 이용을 금합니다.
+MomoStory는 **비공식·비영리 2차 창작 팬 프로젝트**입니다. 블루 아카이브 및 관련 캐릭터·이미지·음악 등의 권리는 각 권리자에게 있으며, 본 프로젝트는 넥슨 또는 넥슨게임즈와 관련이 없습니다. 상업적 이용을 금합니다.

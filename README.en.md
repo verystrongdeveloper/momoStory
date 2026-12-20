@@ -2,9 +2,11 @@
 
 <p align="center"><a href="README.md">한국어</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a></p>
 
-<h3 align="center">What happens after the last MomoTalk message?</h3>
+<h3 align="center">What if your chat with a favorite character became a playable story?</h3>
 
-Chat with a Blue Archive student, then play the next scene as Sensei. MomoStory is an unofficial fan project that turns a promise, a question or a running joke from your chat into a playable relationship story with dialogue choices.
+MomoStory is an unofficial fan project for fans of anime-style games. Chat with a character and let AI turn a promise or a running joke into a scene with music, expressions and dialogue choices.
+
+> **Currently supports Blue Archive only.** Chat with eight students in MomoTalk and play their relationship stories as Sensei. We plan to add support for more games over time.
 
 <p align="center">
   <a href="https://github.com/verystrongdeveloper/momoStory/releases/latest/download/MomoStory.exe"><img alt="Windows · EXE" src="https://img.shields.io/badge/Windows%20·%20EXE-1769AA?style=for-the-badge"></a>
@@ -28,7 +30,7 @@ Chat with a Blue Archive student, then play the next scene as Sensei. MomoStory 
 >
 > Android may require permission to install apps from this source. Unsigned Windows builds may trigger a SmartScreen warning.
 
-## Meet the eight students
+## Blue Archive · Meet the eight students
 
 <table align="center">
 <tr><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_d638_c2dc_b178.png" alt="Hoshino" width="76"><br><b>Hoshino</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_d788_b098.png" alt="Hina" width="76"><br><b>Hina</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_b9c8_b9ac.png" alt="Mari" width="76"><br><b>Mari</b></td><td align="center" width="25%"><img src="android/app/src/main/res/drawable-nodpi/notification_avatar_d6c4_bd80_d0a4.png" alt="Fubuki" width="76"><br><b>Fubuki</b></td></tr>
@@ -45,7 +47,7 @@ Switch between Korean, English, Japanese and Simplified Chinese. The change appl
 
 > Attached images may be sent to Gemini again in follow-up messages. Stories from rooms where you have sent images cannot be published to the community archive.
 
-Enjoyed your story? Give MomoStory a **Star ⭐** or [tell us which student you’d like to meet next](https://github.com/verystrongdeveloper/momoStory/issues).
+Enjoyed your story? Give MomoStory a **Star ⭐** or [tell us which game and character you’d like to see next](https://github.com/verystrongdeveloper/momoStory/issues).
 
 <details>
 <summary><strong>For developers · Run from source, build and explore the code</strong></summary>
@@ -114,4 +116,4 @@ src-tauri/           Windows desktop package
 
 ## Disclaimer and rights
 
-MomoStory is an **unofficial, non-commercial fan project based on Blue Archive**. Blue Archive and its characters, images, music, and other related materials belong to their respective rights holders. This project is not affiliated with Nexon or Nexon Games. Commercial use is prohibited.
+MomoStory is an **unofficial, non-commercial fan project**. Blue Archive and its characters, images, music, and other related materials belong to their respective rights holders. This project is not affiliated with Nexon or Nexon Games. Commercial use is prohibited.
